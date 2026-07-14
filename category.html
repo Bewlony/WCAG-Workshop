@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ข่าวเศรษฐกิจ — ไทยนิวส์ 24</title>
+  <meta name="description" content="ข่าวเศรษฐกิจล่าสุดวันนี้ เกาะติดสถานการณ์การเงิน ตลาดหุ้น ราคาทองคำ และการวิเคราะห์เศรษฐกิจรอบด้าน">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">ข้ามไปเนื้อหาหลัก (Skip to main content)</a>
+
+  <!-- Accessibility Control Bar -->
+  <div class="acc-control-bar" aria-label="เครื่องมือช่วยเหลือการเข้าถึง">
+    <div class="container acc-control-inner">
+      <div class="acc-group">
+        <span>ปรับระดับขนาดอักษร:</span>
+        <button id="font-size-normal" class="acc-btn" aria-label="ขนาดอักษรปกติ" aria-pressed="true">ก</button>
+        <button id="font-size-medium" class="acc-btn" aria-label="ขนาดอักษรปานกลาง (ใหญ่ขึ้น 10%)" aria-pressed="false">ก+</button>
+        <button id="font-size-large" class="acc-btn" aria-label="ขนาดอักษรขนาดใหญ่ (ใหญ่ขึ้น 20%)" aria-pressed="false">ก++</button>
+      </div>
+      <div class="acc-group">
+        <button id="theme-toggle" class="acc-btn btn-accessible" aria-label="สลับเป็นโหมดคอนทราสต์สูง/สีมืด" aria-pressed="false">
+          🌙 โหมดคอนทราสต์สูง (มืด)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <header class="header-main">
+    <div class="container">
+      <div class="header-top">
+        <div class="logo-area">
+          <img src="images/logo.png" alt="โลโก้ไทยนิวส์ 24" class="logo-img">
+          <a href="index.html" class="logo-title" aria-label="ไทยนิวส์ 24 หน้าแรก">ไทยนิวส์ 24</a>
+        </div>
+        <div class="date-area">
+          <span id="current-date-display" aria-live="polite">กำลังโหลดวันที่...</span>
+        </div>
+        <div class="search-area">
+          <form action="search.html" method="GET" class="search-form-header" role="search" aria-label="ค้นหาภายในเว็บไซต์">
+            <label for="search-input-top" class="sr-only">ค้นหาข่าว</label>
+            <input type="search" id="search-input-top" name="q" class="search-input-header" placeholder="ค้นหาข่าว..." required autocomplete="off">
+            <button type="submit" class="btn-primary btn-accessible" style="min-height:40px; padding: 0 15px;">ค้นหา</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="nav-main" aria-label="เมนูหลักหมวดหมู่ข่าว">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></li>
+          <li class="nav-item"><a href="category.html?cat=politics" class="nav-link">การเมือง</a></li>
+          <li class="nav-item"><a href="category.html?cat=economy" class="nav-link">เศรษฐกิจ</a></li>
+          <li class="nav-item"><a href="category.html?cat=society" class="nav-link">สังคม</a></li>
+          <li class="nav-item"><a href="category.html?cat=sports" class="nav-link">กีฬา</a></li>
+          <li class="nav-item"><a href="category.html?cat=entertainment" class="nav-link">บันเทิง</a></li>
+          <li class="nav-item"><a href="category.html?cat=international" class="nav-link">ต่างประเทศ</a></li>
+          <li class="nav-item"><a href="video.html" class="nav-link">วิดีโอข่าว</a></li>
+          <li class="nav-item"><a href="search.html" class="nav-link">ค้นหาย้อนหลัง</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Body -->
+  <main id="main-content" class="container main-wrapper" tabindex="-1">
+    
+    <!-- Breadcrumbs (WCAG 1.3.1, 2.4.1) -->
+    <nav class="breadcrumbs" aria-label="เส้นทางตำแหน่งหน้าเว็บ (Breadcrumbs)">
+      <ol style="display: inline-flex; list-style: none; padding: 0; margin: 0;">
+        <li style="display: inline;"><a href="index.html">หน้าแรก</a></li>
+        <li style="display: inline;"><span aria-hidden="true">&gt;</span></li>
+        <li style="display: inline;" aria-current="page"><span id="breadcrumb-category">เศรษฐกิจ</span></li>
+      </ol>
+    </nav>
+
+    <h1 id="category-page-title" style="margin-bottom: 0.5rem;">ข่าวเศรษฐกิจ</h1>
+    <p id="category-page-desc" style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+      เกาะติดทุกสถานการณ์ธุรกิจ การค้า การลงทุน ดัชนีตลาดหุ้น และนโยบายขับเคลื่อนการคลังของภาครัฐและเอกชน
+    </p>
+
+    <!-- Filter Panel (WCAG 3.2.2 On Input - uses explicit submit button) -->
+    <section class="filter-panel" aria-labelledby="filter-heading">
+      <h2 id="filter-heading" class="sr-only">ตัวกรองข่าวสาร</h2>
+      <form id="filter-form" class="filter-form" aria-label="กรองข่าวตามเงื่อนไข">
+        <div class="form-group">
+          <label for="filter-time" class="form-label">ช่วงเวลา:</label>
+          <select id="filter-time" name="time" class="form-control">
+            <option value="all">ทั้งหมด</option>
+            <option value="today">วันนี้</option>
+            <option value="week">สัปดาห์นี้</option>
+            <option value="month">เดือนนี้</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-subcat" class="form-label">หมวดย่อย:</label>
+          <select id="filter-subcat" name="subcat" class="form-control">
+            <option value="all">ทั้งหมด</option>
+            <option value="policy">นโยบายการเงิน</option>
+            <option value="stock">ตลาดหุ้น</option>
+            <option value="realestate">อสังหาริมทรัพย์</option>
+            <option value="startup">สตาร์ทอัพ</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="btn-primary btn-accessible">กรองข้อมูล</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Status Message for Screen Readers (WCAG 4.1.3 Polite Status Message) -->
+    <div id="filter-status" role="status" aria-live="polite" class="sr-only">
+      แสดงข่าวสารทั้งหมด
+    </div>
+
+    <!-- News List Section (WCAG 1.3.1 Structure) -->
+    <section aria-labelledby="news-list-heading">
+      <h2 id="news-list-heading" class="sr-only">รายการข่าวสารหมวดเศรษฐกิจ</h2>
+      <div id="category-news-container" class="grid grid-2">
+        <!-- Dynamically rendered by JS below to demonstrate functional pagination (20 news/page) -->
+      </div>
+    </section>
+
+    <!-- Pagination Controls (WCAG 2.5.8 Target Size) -->
+    <nav class="pagination" aria-label="การแบ่งหน้าบทความ">
+      <button id="page-prev" class="pagination-btn btn-accessible" aria-label="ไปหน้าก่อนหน้า">«</button>
+      <div id="page-numbers" style="display: inline-flex; gap: 8px;">
+        <!-- Filled by JS -->
+      </div>
+      <button id="page-next" class="pagination-btn btn-accessible" aria-label="ไปหน้าถัดไป">»</button>
+      <span id="page-info" class="pagination-info" style="margin-left: 15px;">กำลังโหลด...</span>
+    </nav>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer-main">
+    <div class="container footer-inner">
+      <div>
+        <p style="font-weight: bold; margin-bottom: 5px;">สำนักข่าว ไทยนิวส์ 24</p>
+        <p style="font-size: 0.85rem; margin: 0;">© 2026 ไทยนิวส์ 24. สงวนลิขสิทธิ์ทั้งหมดตามกฎหมายการคุ้มครองสิทธิ์</p>
+      </div>
+      <div>
+        <ul class="footer-links" aria-label="ลิงก์ข้อมูลและนโยบายของเว็บไซต์">
+          <li><a href="index.html" class="footer-link">หน้าแรก</a></li>
+          <li><a href="search.html" class="footer-link">ค้นหาข่าวย้อนหลัง</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าตัวอย่างแผนผังเว็บไซต์')">แผนผังเว็บไซต์</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย (Accessibility)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mock Database & Dynamic Grid logic to fulfill reqs:
+       - Displays Breadcrumbs, subcategory details, relative time.
+       - Demonstrates decorative images (alt="") and real event images (alt="descriptive text").
+       - Implements pagination 20 news per page.
+  -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Parse query category
+      const urlParams = new URLSearchParams(window.location.search);
+      let cat = urlParams.get('cat') || 'economy';
+      
+      const categoryTitles = {
+        politics: 'การเมือง',
+        economy: 'เศรษฐกิจ',
+        society: 'สังคม',
+        sports: 'กีฬา',
+        entertainment: 'บันเทิง',
+        international: 'ต่างประเทศ'
+      };
+
+      const categoryDescriptions = {
+        politics: 'ข่าวสารบ้านเมือง กฎหมาย รัฐสภา การขับเคลื่อนทางการเมือง และนโยบายสาธารณะ',
+        economy: 'วิเคราะห์ตลาดธุรกิจ การเงิน ราคาทองคำ พยากรณ์ตลาดหุ้น และแนวโน้มอุตสาหกรรม',
+        society: 'ความเคลื่อนไหวทางสังคม สิ่งแวดล้อม การศึกษา สาธารณสุข และการเปลี่ยนแปลงวิถีชีวิต',
+        sports: 'รายงานผลการแข่งขันกีฬาฟุตบอล แบดมินตัน วิ่งมาราธอน กีฬาไทยและต่างประเทศทั่วโลก',
+        entertainment: 'เจาะลึกแวดวงบันเทิง ดนตรี ภาพยนตร์ ละครยอดนิยม และความเคลื่อนไหวทางศิลปวัฒนธรรม',
+        international: 'สรุปเหตุการณ์สำคัญรอบโลก ความตึงเครียดด้านภูมิรัฐศาสตร์ และความร่วมมือระหว่างประเทศ'
+      };
+
+      const title = categoryTitles[cat] || 'เศรษฐกิจ';
+      const desc = categoryDescriptions[cat] || categoryDescriptions.economy;
+      
+      document.title = `ข่าว${title} — ไทยนิวส์ 24`;
+      document.getElementById('breadcrumb-category').textContent = title;
+      document.getElementById('category-page-title').textContent = `ข่าว${title}`;
+      document.getElementById('category-page-desc').textContent = desc;
+
+      // 2. Mock 25 articles (to prove pagination of 20 items/page works)
+      const mockDatabase = [];
+      const subcats = ['นโยบายการเงิน', 'ตลาดหุ้น', 'อสังหาริมทรัพย์', 'สตาร์ทอัพ'];
+      const times = ['today', 'week', 'month'];
+
+      // Item 1: Important Event Image (Rich alt text)
+      mockDatabase.push({
+        id: 1,
+        title: `เปิดบริการรถไฟฟ้าสายใหม่สีเงิน เชื่อมโยงกรุงเทพฯ สู่ปริมณฑล เริ่มพรุ่งนี้`,
+        excerpt: `รถไฟฟ้าขนส่งมวลชนแห่งประเทศไทยจัดพิธีเปิดเดินรถขบวนพิเศษสายสีเงิน เพื่อขยายเส้นทางบริการประชาชน ย่นเวลาเดินทางเข้าเมืองหลวงรวดเร็วขึ้น`,
+        subcat: 'นโยบายการเงิน',
+        time: 'today',
+        timeStr: '2 ชั่วโมงที่แล้ว',
+        isDecorativeImg: false,
+        imgAlt: 'ผู้ว่าราชการกรุงเทพมหานครและทีมผู้บริหารร่วมทำพิธีเปิดขบวนรถไฟฟ้าสีเงินรุ่นใหม่ ณ สถานีจุดเชื่อมต่อใจกลางเมือง',
+        bgColor: '#1e3a8a'
+      });
+
+      // Item 2: Decorative Image (alt="")
+      mockDatabase.push({
+        id: 2,
+        title: `จับตามติอัตราดอกเบี้ยนโยบายรอบใหม่ คาดปรับขึ้น 0.25% เพื่อชะลอเงินเฟ้อ`,
+        excerpt: `คณะกรรมการนโยบายการเงินเตรียมประชุมวิเคราะห์สภาวะเศรษฐกิจในสัปดาห์นี้ นักวิชาการคาดปรับดอกเบี้ยพุ่งเป้าประคองเสถียรภาพการคลัง`,
+        subcat: 'นโยบายการเงิน',
+        time: 'today',
+        timeStr: '4 ชั่วโมงที่แล้ว',
+        isDecorativeImg: true,
+        imgAlt: '', // empty for decorative
+        bgColor: '#14b8a6'
+      });
+
+      // Populate other 23 dummy articles
+      for (let i = 3; i <= 25; i++) {
+        const subIndex = i % subcats.length;
+        const timeIndex = i % times.length;
+        const daysAgo = Math.floor(i / 3);
+        
+        mockDatabase.push({
+          id: i,
+          title: `สรุปภาพรวมข่าว ${categoryTitles[cat]} ลำดับที่ ${i} เพื่ออำนวยความสะดวกการอัปเดตข่าวสาร`,
+          excerpt: `รายงานเนื้อหาข่าวโดยย่อฉบับที่ ${i} ของวันนี้ ติดตามรายละเอียดบทสัมภาษณ์และความคืบหน้าของมาตรการด้านต่างๆ ในเนื้อหาตัวเต็ม`,
+          subcat: subcats[subIndex],
+          time: times[timeIndex],
+          timeStr: daysAgo === 0 ? 'วันนี้' : `${daysAgo} วันที่แล้ว`,
+          isDecorativeImg: i % 2 === 0, // Alternate decorative and event
+          imgAlt: i % 2 === 0 ? '' : `ภาพกราฟแสดงแนวโน้มข่าวที่เกี่ยวเนื่องในหมวดหมู่ข่าวสารฉบับที่ ${i}`,
+          bgColor: ['#0f766e', '#0369a1', '#4338ca', '#6d28d9', '#b91c1c'][i % 5]
+        });
+      }
+
+      // State Management
+      let currentPage = 1;
+      const itemsPerPage = 20;
+      let filteredData = [...mockDatabase];
+
+      const container = document.getElementById('category-news-container');
+      const filterStatus = document.getElementById('filter-status');
+      const pageNumbers = document.getElementById('page-numbers');
+      const pageInfo = document.getElementById('page-info');
+      const btnPrev = document.getElementById('page-prev');
+      const btnNext = document.getElementById('page-next');
+
+      // Render function
+      function renderPage() {
+        container.innerHTML = '';
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = Math.min(startIndex + itemsPerPage, filteredData.length);
+        const pageItems = filteredData.slice(startIndex, endIndex);
+
+        if (pageItems.length === 0) {
+          container.innerHTML = '<p style="grid-column: span 2; text-align: center; font-weight: bold; padding: 2rem;">ไม่พบข้อมูลข่าวที่เลือก</p>';
+          pageInfo.textContent = 'หน้า 0 ของ 0';
+          btnPrev.disabled = true;
+          btnNext.disabled = true;
+          return;
+        }
+
+        pageItems.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          
+          let imgHtml = '';
+          if (item.isDecorativeImg) {
+            // Decorative image uses alt="" so screen readers ignore it
+            imgHtml = `
+              <div class="card-img-wrap">
+                <svg class="card-img" viewBox="0 0 400 225" aria-hidden="true" style="background: ${item.bgColor}">
+                  <rect width="100%" height="100%" fill="${item.bgColor}"/>
+                  <text x="50%" y="50%" fill="#ffffff" font-size="16" text-anchor="middle" font-family="Prompt">[ภาพตกแต่ง/ไม่สื่อความหมาย]</text>
+                </svg>
+              </div>`;
+          } else {
+            // Event image uses descriptive alt text
+            imgHtml = `
+              <div class="card-img-wrap">
+                <svg class="card-img" viewBox="0 0 400 225" style="background: ${item.bgColor}" role="img" aria-label="${item.imgAlt}">
+                  <rect width="100%" height="100%" fill="${item.bgColor}"/>
+                  <text x="50%" y="50%" fill="#ffffff" font-size="16" text-anchor="middle" font-family="Prompt">ภาพเหตุการณ์จริง</text>
+                </svg>
+              </div>`;
+          }
+
+          card.innerHTML = `
+            ${imgHtml}
+            <div class="card-body">
+              <span class="card-meta-tag" style="align-self: flex-start; margin-bottom: 8px;">${item.subcat}</span>
+              <h3 class="card-title">
+                <a href="article.html?id=${item.id}">${item.title}</a>
+              </h3>
+              <p class="card-excerpt">${item.excerpt}</p>
+              <div class="card-meta">
+                <span>หมวดย่อย: <strong>${item.subcat}</strong></span>
+                <time>${item.timeStr}</time>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        // Update Pagination controls
+        const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+        pageInfo.textContent = `หน้า ${currentPage} ของ ${totalPages} (แสดงข่าวที่ ${startIndex + 1} - ${endIndex} จากทั้งหมด ${filteredData.length} ข่าว)`;
+        
+        btnPrev.disabled = currentPage === 1;
+        btnNext.disabled = currentPage === totalPages;
+
+        // Render Page Number Buttons
+        pageNumbers.innerHTML = '';
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement('button');
+          btn.className = `pagination-btn btn-accessible ${i === currentPage ? 'active' : ''}`;
+          btn.setAttribute('aria-label', `หน้า ${i}`);
+          if (i === currentPage) {
+            btn.setAttribute('aria-current', 'page');
+          }
+          btn.textContent = i;
+          btn.addEventListener('click', () => {
+            currentPage = i;
+            renderPage();
+            container.scrollIntoView({ behavior: 'smooth' });
+            container.focus(); // Shift focus for keyboard users
+          });
+          pageNumbers.appendChild(btn);
+        }
+      }
+
+      // Filter Submission handler (Explicit button click to prevent unexpected change of context - WCAG 3.2.2)
+      document.getElementById('filter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const filterTimeVal = document.getElementById('filter-time').value;
+        const filterSubcatVal = document.getElementById('filter-subcat').value;
+
+        // Map subcategories
+        const subcatMap = {
+          policy: 'นโยบายการเงิน',
+          stock: 'ตลาดหุ้น',
+          realestate: 'อสังหาริมทรัพย์',
+          startup: 'สตาร์ทอัพ'
+        };
+
+        filteredData = mockDatabase.filter(item => {
+          let timeMatch = true;
+          let subcatMatch = true;
+
+          if (filterTimeVal !== 'all') {
+            timeMatch = item.time === filterTimeVal;
+          }
+          if (filterSubcatVal !== 'all') {
+            subcatMatch = item.subcat === subcatMap[filterSubcatVal];
+          }
+
+          return timeMatch && subcatMatch;
+        });
+
+        currentPage = 1;
+        renderPage();
+
+        // Update status for Screen Readers
+        const statusText = `กรองข้อมูลเสร็จสิ้น พบข่าวสารที่เกี่ยวข้องจำนวน ${filteredData.length} ข่าว`;
+        filterStatus.textContent = statusText;
+      });
+
+      // Pagination arrows
+      btnPrev.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderPage();
+          container.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      btnNext.addEventListener('click', () => {
+        const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderPage();
+          container.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // Initial Render
+      renderPage();
+    });
+  </script>
+</body>
+</html>

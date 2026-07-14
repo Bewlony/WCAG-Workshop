@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ค้นหาข่าวย้อนหลัง — ไทยนิวส์ 24</title>
+  <meta name="description" content="บริการสืบค้นข่าวสารย้อนหลังขั้นสูง ค้นหาข้อมูลตามคำสำคัญ หมวดหมู่ข่าว ช่วงเวลา และประเภทเนื้อหา">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">ข้ามไปเนื้อหาหลัก (Skip to main content)</a>
+
+  <!-- Accessibility Control Bar -->
+  <div class="acc-control-bar" aria-label="เครื่องมือช่วยเหลือการเข้าถึง">
+    <div class="container acc-control-inner">
+      <div class="acc-group">
+        <span>ปรับระดับขนาดอักษร:</span>
+        <button id="font-size-normal" class="acc-btn" aria-label="ขนาดอักษรปกติ" aria-pressed="true">ก</button>
+        <button id="font-size-medium" class="acc-btn" aria-label="ขนาดอักษรปานกลาง (ใหญ่ขึ้น 10%)" aria-pressed="false">ก+</button>
+        <button id="font-size-large" class="acc-btn" aria-label="ขนาดอักษรขนาดใหญ่ (ใหญ่ขึ้น 20%)" aria-pressed="false">ก++</button>
+      </div>
+      <div class="acc-group">
+        <button id="theme-toggle" class="acc-btn btn-accessible" aria-label="สลับเป็นโหมดคอนทราสต์สูง/สีมืด" aria-pressed="false">
+          🌙 โหมดคอนทราสต์สูง (มืด)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <header class="header-main">
+    <div class="container">
+      <div class="header-top">
+        <div class="logo-area">
+          <img src="images/logo.png" alt="โลโก้ไทยนิวส์ 24" class="logo-img">
+          <a href="index.html" class="logo-title" aria-label="ไทยนิวส์ 24 หน้าแรก">ไทยนิวส์ 24</a>
+        </div>
+        <div class="date-area">
+          <span id="current-date-display" aria-live="polite">กำลังโหลดวันที่...</span>
+        </div>
+        <div class="search-area">
+          <form action="search.html" method="GET" class="search-form-header" role="search" aria-label="ค้นหาภายในเว็บไซต์">
+            <label for="search-input-top" class="sr-only">ค้นหาข่าว</label>
+            <input type="search" id="search-input-top" name="q" class="search-input-header" placeholder="ค้นหาข่าว..." required autocomplete="off">
+            <button type="submit" class="btn-primary btn-accessible" style="min-height:40px; padding: 0 15px;">ค้นหา</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="nav-main" aria-label="เมนูหลักหมวดหมู่ข่าว">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></li>
+          <li class="nav-item"><a href="category.html?cat=politics" class="nav-link">การเมือง</a></li>
+          <li class="nav-item"><a href="category.html?cat=economy" class="nav-link">เศรษฐกิจ</a></li>
+          <li class="nav-item"><a href="category.html?cat=society" class="nav-link">สังคม</a></li>
+          <li class="nav-item"><a href="category.html?cat=sports" class="nav-link">กีฬา</a></li>
+          <li class="nav-item"><a href="category.html?cat=entertainment" class="nav-link">บันเทิง</a></li>
+          <li class="nav-item"><a href="category.html?cat=international" class="nav-link">ต่างประเทศ</a></li>
+          <li class="nav-item"><a href="video.html" class="nav-link">วิดีโอข่าว</a></li>
+          <li class="nav-item"><a href="search.html" class="nav-link">ค้นหาย้อนหลัง</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Polite Live Region for status alerts (WCAG 4.1.3) -->
+  <div id="search-live-status" role="status" aria-live="polite" class="sr-only"></div>
+
+  <!-- Main Content Body -->
+  <main id="main-content" class="container main-wrapper" tabindex="-1">
+    <h1 style="margin-bottom: 1.5rem;">🔍 สืบค้นข่าวสารย้อนหลังขั้นสูง</h1>
+
+    <!-- Advanced Search Form Panel (WCAG 1.3.1 Form Fields, 3.3.2 Labels) -->
+    <section class="search-form-advanced" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="sr-only">ฟอร์มสืบค้นข้อมูลอย่างละเอียด</h2>
+      
+      <form id="advanced-search-form" aria-label="กรองข้อมูลเพื่อสืบค้น">
+        <div class="search-form-grid">
+          
+          <!-- Text search query -->
+          <div class="form-group">
+            <label for="search-query" class="form-label">คำค้นหาหลัก:</label>
+            <input type="search" id="search-query" name="q" class="form-control" placeholder="เช่น รถไฟฟ้า, ตลาดหุ้น, สหรัฐ..." required autocomplete="off">
+          </div>
+
+          <!-- Grid for filter fields -->
+          <div class="search-form-grid search-form-grid-3">
+            <div class="form-group">
+              <label for="search-cat" class="form-label">หมวดหมู่ข่าว:</label>
+              <select id="search-cat" name="category" class="form-control">
+                <option value="all">ทั้งหมดทุกหมวด</option>
+                <option value="politics">การเมือง</option>
+                <option value="economy">เศรษฐกิจ</option>
+                <option value="society">สังคม</option>
+                <option value="sports">กีฬา</option>
+                <option value="entertainment">บันเทิง</option>
+                <option value="international">ต่างประเทศ</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="date-start" class="form-label">จากวันที่: <span style="font-weight:normal; font-size:0.75rem;">(วว/ดด/ปปปป)</span></label>
+              <!-- Standard input date supports calendar and manual keystrokes -->
+              <input type="date" id="date-start" name="date_start" class="form-control" aria-describedby="date-hint">
+            </div>
+
+            <div class="form-group">
+              <label for="date-end" class="form-label">ถึงวันที่: <span style="font-weight:normal; font-size:0.75rem;">(วว/ดด/ปปปป)</span></label>
+              <input type="date" id="date-end" name="date_end" class="form-control" aria-describedby="date-hint">
+            </div>
+          </div>
+          
+          <div id="date-hint" class="sr-only">สามารถระบุวันที่แบบคีย์บอร์ดโดยพิมพ์เป็น วัน เดือน ปี คริสต์ศักราช หรือเปิดปฏิทินขึ้นมาเลือก</div>
+
+          <!-- Additional details grid -->
+          <div class="search-form-grid search-form-grid-2">
+            <div class="form-group">
+              <label for="search-author" class="form-label">ชื่อผู้เขียน/ผู้สื่อข่าว:</label>
+              <input type="text" id="search-author" name="author" class="form-control" placeholder="กรอกชื่อช่างภาพหรือผู้เขียนบทความ">
+            </div>
+
+            <!-- Content type checkboxes (Wrapped in semantic fieldset/legend - WCAG 1.3.1) -->
+            <fieldset style="border:1px solid var(--border-color); border-radius:6px; padding:10px 15px;">
+              <legend style="padding:0 5px; font-weight:600; font-size:0.9rem; color:var(--text-primary);">ประเภทเนื้อหา:</legend>
+              <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:5px;">
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="checkbox" name="type" value="article" checked style="width:18px; height:18px;"> บทความข่าว
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="checkbox" name="type" value="video" checked style="width:18px; height:18px;"> วิดีโอข่าว
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="checkbox" name="type" value="photos" style="width:18px; height:18px;"> ภาพชุดข่าว
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+        </div>
+
+        <div style="margin-top: 1.5rem; display:flex; gap:12px;">
+          <button type="submit" class="btn-primary btn-accessible">🔍 เริ่มต้นค้นหาข้อมูล</button>
+          <button type="reset" id="btn-reset-form" class="btn-accessible" style="border:1px solid var(--border-color); background:var(--bg-secondary);">ล้างข้อมูลฟอร์ม</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Query History Widget -->
+    <section aria-labelledby="history-heading" style="margin-bottom: 2rem;">
+      <h3 id="history-heading" style="font-size: 1rem; margin-bottom: 5px;">📜 ประวัติการค้นหาล่าสุด 5 คำ:</h3>
+      <div id="search-history-chips" class="search-history-list">
+        <!-- Rendered by JS -->
+        <span style="color:var(--text-muted); font-size:0.9rem;">ไม่มีประวัติการค้นหาล่าสุด</span>
+      </div>
+    </section>
+
+    <!-- Typo correction block (Did you mean - WCAG 3.3.3) -->
+    <div id="typo-suggestion-container" class="did-you-mean" style="display:none;" aria-live="polite">
+      คุณหมายถึง: 
+      <button type="button" id="typo-link" class="btn-accessible" style="border:none; text-decoration:underline; font-weight:bold; color:var(--brand-color); background:none; padding:0; display:inline; min-height:auto; min-width:auto;">
+        รถไฟฟ้า
+      </button> 
+      ใช่หรือไม่?
+    </div>
+
+    <!-- Search Results Header Summary -->
+    <div class="search-results-summary">
+      <h2 style="font-size: 1.3rem; margin:0;" id="results-count-title">กรุณากรอกคำค้นหากลาง เพื่อแสดงผลการสืบค้นย้อนหลัง</h2>
+      
+      <!-- Sorting dropdown (WCAG 3.2.2 On input) -->
+      <div id="sort-controls" style="display: none; align-items: center; gap: 8px;">
+        <label for="search-sort" style="font-weight:600;">เรียงตามลำดับ:</label>
+        <select id="search-sort" class="form-control" style="width:160px; padding: 5px 10px; font-size:0.9rem;">
+          <option value="relevance">ความเกี่ยวข้องสูงสุด</option>
+          <option value="date-desc">วันที่ (ใหม่ไปเก่า)</option>
+          <option value="date-asc">วันที่ (เก่าไปใหม่)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Results display -->
+    <section aria-label="ผลการค้นหา" id="search-results-section" tabindex="-1">
+      <div id="search-results-container" class="grid grid-2">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer-main">
+    <div class="container footer-inner">
+      <div>
+        <p style="font-weight: bold; margin-bottom: 5px;">สำนักข่าว ไทยนิวส์ 24</p>
+        <p style="font-size: 0.85rem; margin: 0;">© 2026 ไทยนิวส์ 24. สงวนลิขสิทธิ์ทั้งหมดตามกฎหมายการคุ้มครองสิทธิ์</p>
+      </div>
+      <div>
+        <ul class="footer-links" aria-label="ลิงก์ข้อมูลและนโยบายของเว็บไซต์">
+          <li><a href="index.html" class="footer-link">หน้าแรก</a></li>
+          <li><a href="search.html" class="footer-link">ค้นหาข่าวย้อนหลัง</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าตัวอย่างแผนผังเว็บไซต์')">แผนผังเว็บไซต์</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย (Accessibility)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Search Mock Database
+    const searchMockDatabase = [
+      {
+        title: "เปิดบริการรถไฟฟ้าสายใหม่สีเงิน เชื่อมโยงกรุงเทพฯ สู่ปริมณฑล เริ่มพรุ่งนี้",
+        excerpt: "รถไฟฟ้าสายสีเงินใหม่แกะกล่องเริ่มต้นเปิดให้บริการเป็นของขวัญประชาชนฟรีช่วงทดลอง ช่วยเชื่อมโยงกรุงเทพชั้นกลางออกปริมณฑลอย่างไร้รอยต่อรวดเร็วทันใจ",
+        category: "economy",
+        date: "2026-07-14",
+        dateStr: "14 กรกฎาคม 2569",
+        author: "สมชาย รักข่าว",
+        type: "article",
+        url: "article.html?id=1"
+      },
+      {
+        title: "วิเคราะห์ความมั่นคงทางพลังงาน หลังกระแสโหวตผ่านกฎหมายลดคาร์บอนระดับสากล",
+        excerpt: "สภารัฐสภาไทยอภิปรายความพร้อมรับมาตรการทางกฎหมายพลังงานชีวภาพเพื่อลดคาร์บอน คาดจะช่วยเหลือให้สตาร์ทอัพเทคโนโลยีเศรษฐกิจใหม่เข้าสู่พื้นที่ได้มากขึ้น",
+        category: "politics",
+        date: "2026-07-13",
+        dateStr: "13 กรกฎาคม 2569",
+        author: "สมชาย รักข่าว",
+        type: "article",
+        url: "article.html?id=2"
+      },
+      {
+        title: "กรมป่าไม้เตรียมปลูกป่าเพิ่มสิบจุด แนวทางสู้มลภาวะก๊าซและฝุ่นฝอยเมืองกรุง",
+        excerpt: "กระทรวงทรัพยากรแถลงเปิดโครงการขยายพื้นที่ป่าสีเขียวในพระนครเพื่อเป็นปอดกรองฝุ่น PM2.5 โดยเปิดให้เกษตรกรร่วมลงชื่อรับต้นกล้าปลูกฟรี",
+        category: "society",
+        date: "2026-07-12",
+        dateStr: "12 กรกฎาคม 2569",
+        author: "อนันต์ สระแก้ว",
+        type: "article",
+        url: "article.html?id=17"
+      },
+      {
+        title: "รายงานพิเศษ: สัมภาษณ์ความคืบหน้าการทดสอบความปลอดภัยรถไฟฟ้าสีเงินสายใหม่",
+        excerpt: "คลิปสัมภาษณ์วิศวกรผู้เชี่ยวชาญ คุมความพร้อมขบวนเดินรถไฟฟ้าสีเงินก่อนทดลองจริงวันพรุ่งนี้ ย้ำโครงข่ายความปลอดภัยและเบรกฉุกเฉินทำงานไร้ที่ติ",
+        category: "economy",
+        date: "2026-07-14",
+        dateStr: "14 กรกฎาคม 2569",
+        author: "สมชาย รักข่าว",
+        type: "video",
+        url: "video.html?id=0"
+      },
+      {
+        title: "วีดีโอสัมภาษณ์ผู้ว่าฯ กทม. เปิดใจนโยบายสร้างป่า สวนกรุง 10 แห่งต่อต้านฝุ่น",
+        excerpt: "คลิปสัมภาษณ์ความรู้สึกผู้เขียนและผู้ว่า กทม. ชี้ช่องทางการสร้างแนวพืชพันธุ์ สวนรอบนอกกรุงเทพเพื่อซับฝุ่นและสิ่งแปลกปลอมในอากาศ",
+        category: "society",
+        date: "2026-07-13",
+        dateStr: "13 กรกฎาคม 2569",
+        author: "อนันต์ สระแก้ว",
+        type: "video",
+        url: "video.html?id=3"
+      }
+    ];
+
+    // State
+    let searchHistory = [];
+    let currentResults = [];
+    let lastQuery = '';
+
+    const form = document.getElementById('advanced-search-form');
+    const queryInput = document.getElementById('search-query');
+    const catSelect = document.getElementById('search-cat');
+    const dateStartInput = document.getElementById('date-start');
+    const dateEndInput = document.getElementById('date-end');
+    const authorInput = document.getElementById('search-author');
+    const sortSelect = document.getElementById('search-sort');
+
+    const historyChips = document.getElementById('search-history-chips');
+    const typoContainer = document.getElementById('typo-suggestion-container');
+    const typoLink = document.getElementById('typo-link');
+    
+    const resultsTitle = document.getElementById('results-count-title');
+    const resultsContainer = document.getElementById('search-results-container');
+    const sortControls = document.getElementById('sort-controls');
+    const liveStatus = document.getElementById('search-live-status');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load history
+      loadHistory();
+      
+      // Check query param from header search
+      const urlParams = new URLSearchParams(window.location.search);
+      const headerQuery = urlParams.get('q');
+      if (headerQuery) {
+        queryInput.value = headerQuery;
+        triggerSearch(headerQuery);
+      }
+    });
+
+    // History Logic
+    function loadHistory() {
+      const stored = localStorage.getItem('searchHistory');
+      if (stored) {
+        searchHistory = JSON.parse(stored);
+      }
+      renderHistory();
+    }
+
+    function saveHistory(query) {
+      if (!query.trim()) return;
+      
+      // Clean existing
+      searchHistory = searchHistory.filter(q => q.toLowerCase() !== query.toLowerCase());
+      // Add first
+      searchHistory.unshift(query);
+      // Keep only 5
+      if (searchHistory.length > 5) {
+        searchHistory.pop();
+      }
+      
+      localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      historyChips.innerHTML = '';
+      if (searchHistory.length === 0) {
+        historyChips.innerHTML = '<span style="color:var(--text-muted); font-size:0.9rem;">ไม่มีประวัติการค้นหาล่าสุด</span>';
+        return;
+      }
+
+      searchHistory.forEach(q => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-history-btn btn-accessible';
+        btn.setAttribute('aria-label', `ค้นหาซ้ำคำว่า ${q}`);
+        btn.textContent = q;
+        btn.addEventListener('click', () => {
+          queryInput.value = q;
+          triggerSearch(q);
+        });
+        historyChips.appendChild(btn);
+      });
+    }
+
+    // Typo Corrections dictionary
+    const typoDictionary = {
+      'รถไฟฟ่า': 'รถไฟฟ้า',
+      'รถไฟ้': 'รถไฟฟ้า',
+      'รดไฟ': 'รถไฟฟ้า',
+      'เศษทากิด': 'เศรษฐกิจ',
+      'เศรดกิด': 'เศรษฐกิจ',
+      'เศรดถะกิด': 'เศรษฐกิจ',
+      'สังคมม': 'สังคม'
+    };
+
+    function checkTypo(query) {
+      const trimmed = query.trim();
+      if (typoDictionary[trimmed]) {
+        const correction = typoDictionary[trimmed];
+        typoLink.textContent = correction;
+        typoLink.onclick = () => {
+          queryInput.value = correction;
+          triggerSearch(correction);
+        };
+        typoContainer.style.display = 'block';
+      } else {
+        typoContainer.style.display = 'none';
+      }
+    }
+
+    // Search Triggering
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = queryInput.value.trim();
+      triggerSearch(q);
+    });
+
+    function triggerSearch(q) {
+      if (!q) return;
+
+      lastQuery = q;
+      saveHistory(q);
+      checkTypo(q);
+
+      const startTime = performance.now();
+
+      // Get values
+      const cat = catSelect.value;
+      const dateStart = dateStartInput.value;
+      const dateEnd = dateEndInput.value;
+      const author = authorInput.value.trim().toLowerCase();
+      
+      const typeCheckboxes = document.querySelectorAll('input[name="type"]:checked');
+      const selectedTypes = Array.from(typeCheckboxes).map(cb => cb.value);
+
+      // Filtering mock logic
+      currentResults = searchMockDatabase.filter(item => {
+        // Query match (Headline or Summary)
+        const inTitle = item.title.toLowerCase().includes(q.toLowerCase());
+        const inExcerpt = item.excerpt.toLowerCase().includes(q.toLowerCase());
+        let matchesQuery = inTitle || inExcerpt;
+
+        // Category match
+        let matchesCat = true;
+        if (cat !== 'all') {
+          matchesCat = item.category === cat;
+        }
+
+        // Author match
+        let matchesAuthor = true;
+        if (author) {
+          matchesAuthor = item.author.toLowerCase().includes(author);
+        }
+
+        // Date range match
+        let matchesDate = true;
+        if (dateStart) {
+          matchesDate = item.date >= dateStart;
+        }
+        if (dateEnd && matchesDate) {
+          matchesDate = item.date <= dateEnd;
+        }
+
+        // Content type match
+        let matchesType = true;
+        if (selectedTypes.length > 0) {
+          matchesType = selectedTypes.includes(item.type);
+        }
+
+        return matchesQuery && matchesCat && matchesAuthor && matchesDate && matchesType;
+      });
+
+      const endTime = performance.now();
+      const timeTaken = ((endTime - startTime) / 1000).toFixed(3);
+
+      // Sort and Render
+      sortResults();
+      renderResults(timeTaken);
+
+      // Shift focus to search results wrapper for keyboard users (WCAG 2.4.3 Focus Order)
+      document.getElementById('search-results-section').focus();
+    }
+
+    // Sort Logic
+    sortSelect.addEventListener('change', () => {
+      sortResults();
+      renderResults();
+    });
+
+    function sortResults() {
+      const mode = sortSelect.value;
+      if (mode === 'date-desc') {
+        currentResults.sort((a, b) => new Date(b.date) - new Date(a.date));
+      } else if (mode === 'date-asc') {
+        currentResults.sort((a, b) => new Date(a.date) - new Date(b.date));
+      } else {
+        // relevance: simple ranking (headline match ranks higher)
+        currentResults.sort((a, b) => {
+          const aInTitle = a.title.toLowerCase().includes(lastQuery.toLowerCase()) ? 2 : 1;
+          const bInTitle = b.title.toLowerCase().includes(lastQuery.toLowerCase()) ? 2 : 1;
+          return bInTitle - aInTitle;
+        });
+      }
+    }
+
+    // Render results
+    function renderResults(timeTaken = "0.002") {
+      resultsContainer.innerHTML = '';
+      
+      if (currentResults.length === 0) {
+        resultsTitle.textContent = `ไม่พบผลลัพธ์ที่ตรงสำหรับคำค้นหา "${lastQuery}"`;
+        sortControls.style.display = 'none';
+        
+        // screen-reader announce
+        liveStatus.textContent = `ค้นหาเสร็จสิ้น ไม่พบผลลัพธ์ข่าวสาร`;
+        return;
+      }
+
+      resultsTitle.textContent = `พบข่าวสาร ${currentResults.length} รายการ (ใช้เวลาค้นหา ${timeTaken} วินาที)`;
+      sortControls.style.display = 'flex';
+
+      currentResults.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.style.borderLeft = `4px solid ${item.type === 'video' ? 'var(--accent-color)' : 'var(--brand-color)'}`;
+
+        // Highlight hit text (using bold and mark tag - WCAG 1.4.1 compliance - not relying solely on color)
+        const highlightedTitle = highlightKeyword(item.title, lastQuery);
+        const highlightedExcerpt = highlightKeyword(item.excerpt, lastQuery);
+
+        const typeLabel = item.type === 'video' ? '📺 วิดีโอข่าว' : '📰 บทความ';
+
+        card.innerHTML = `
+          <div class="card-body">
+            <span class="card-meta-tag" style="align-self: flex-start; margin-bottom: 8px;">${typeLabel} | ${item.category.toUpperCase()}</span>
+            <h3 class="card-title" style="font-size:1.2rem; margin-top:5px;">
+              <a href="${item.url}">${highlightedTitle}</a>
+            </h3>
+            <p class="card-excerpt">${highlightedExcerpt}</p>
+            <div class="card-meta" style="padding-top:8px;">
+              <span>ผู้เขียน: <strong>${item.author}</strong></span>
+              <time datetime="${item.date}">📅 ${item.dateStr}</time>
+            </div>
+          </div>
+        `;
+        resultsContainer.appendChild(card);
+      });
+
+      // screen-reader announce (WCAG 4.1.3 polite status message)
+      liveStatus.textContent = `ค้นหาเสร็จสิ้น พบข่าวสารที่เกี่ยวข้องจำนวน ${currentResults.length} รายการ`;
+    }
+
+    // String Hilighting helper (not relying only on color background: uses bold text inside mark)
+    function highlightKeyword(text, keyword) {
+      if (!keyword) return text;
+      const escapedKeyword = keyword.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'); // Escape regex
+      const regex = new RegExp(`(${escapedKeyword})`, 'gi');
+      
+      // Wrapped in <mark> and <strong> for contrast and weight differentiation
+      return text.replace(regex, '<mark><strong>$1</strong></mark>');
+    }
+
+    // Form resetting
+    document.getElementById('btn-reset-form').addEventListener('click', () => {
+      form.reset();
+      typoContainer.style.display = 'none';
+      resultsTitle.textContent = 'กรุณากรอกคำค้นหากลาง เพื่อแสดงผลการสืบค้นย้อนหลัง';
+      resultsContainer.innerHTML = '';
+      sortControls.style.display = 'none';
+      liveStatus.textContent = 'ล้างข้อมูลการค้นหาหน้าจอสำเร็จ';
+    });
+  </script>
+</body>
+</html>

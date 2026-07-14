@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ไทยนิวส์ 24 — เว็บไซต์ข่าวออนไลน์อันดับหนึ่ง</title>
+  <meta name="description" content="ข่าวออนไลน์ ไทยนิวส์ 24 ติดตามสถานการณ์ข่าวเด่นวันนี้ ทั้งการเมือง เศรษฐกิจ สังคม กีฬา บันเทิง และต่างประเทศ พร้อมฟังก์ชันสำหรับผู้บกพร่องทางการมองเห็น">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Skip Link (WCAG 2.4.1) -->
+  <a href="#main-content" class="skip-link">ข้ามไปเนื้อหาหลัก (Skip to main content)</a>
+
+  <!-- Accessibility Control Bar (WCAG 1.4.3, 1.4.4) -->
+  <div class="acc-control-bar" aria-label="เครื่องมือช่วยเหลือการเข้าถึง">
+    <div class="container acc-control-inner">
+      <div class="acc-group">
+        <span>ปรับระดับขนาดอักษร:</span>
+        <button id="font-size-normal" class="acc-btn" aria-label="ขนาดอักษรปกติ" aria-pressed="true">ก</button>
+        <button id="font-size-medium" class="acc-btn" aria-label="ขนาดอักษรปานกลาง (ใหญ่ขึ้น 10%)" aria-pressed="false">ก+</button>
+        <button id="font-size-large" class="acc-btn" aria-label="ขนาดอักษรขนาดใหญ่ (ใหญ่ขึ้น 20%)" aria-pressed="false">ก++</button>
+      </div>
+      <div class="acc-group">
+        <button id="theme-toggle" class="acc-btn btn-accessible" aria-label="สลับเป็นโหมดคอนทราสต์สูง/สีมืด" aria-pressed="false">
+          🌙 โหมดคอนทราสต์สูง (มืด)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breaking News Ticker (WCAG 2.2.2 Pause, Stop, Hide) -->
+  <div class="ticker-wrap" aria-label="แถบแจ้งข่าวด่วน">
+    <div class="ticker-label" id="ticker-label-desc">ข่าวด่วนล่าสุด:</div>
+    <div class="ticker-scroll-container" aria-describedby="ticker-label-desc">
+      <div class="ticker-content" id="ticker-content">
+        🔥 ด่วน! รัฐบาลเคาะมาตรการกระตุ้นเศรษฐกิจใหม่ ลดภาษีมูลค่าเพิ่มเหลือ 5% นาน 3 เดือน เริ่ม 1 ส.ค. นี้ | 
+        ⚽ ทีมชาติไทยเฉือนชนะเวียดนาม 2-1 คว้าแชมป์อาเซียนคัพเป็นสมัยที่ 15 สำเร็จ! | 
+        🌧️ กรมอุตุฯ เตือนภัย 24 จังหวัด ระวังน้ำท่วมฉับพลันและน้ำป่าไหลหลากถึงสิ้นเดือนนี้
+      </div>
+    </div>
+    <button id="ticker-pause-btn" class="ticker-pause-btn btn-accessible" aria-label="หยุดการวิ่งของแถบข่าวด่วน" aria-pressed="false">
+      ⏸️ หยุดตัววิ่ง
+    </button>
+  </div>
+
+  <!-- Header Section -->
+  <header class="header-main">
+    <div class="container">
+      <div class="header-top">
+        <div class="logo-area">
+          <img src="images/logo.png" alt="โลโก้ไทยนิวส์ 24" class="logo-img">
+          <a href="index.html" class="logo-title" aria-label="ไทยนิวส์ 24 หน้าแรก">ไทยนิวส์ 24</a>
+        </div>
+        <div class="date-area">
+          <span id="current-date-display" aria-live="polite">กำลังโหลดวันที่...</span>
+        </div>
+        <div class="search-area">
+          <form action="search.html" method="GET" class="search-form-header" role="search" aria-label="ค้นหาภายในเว็บไซต์">
+            <label for="search-input-top" class="sr-only">ค้นหาข่าว</label>
+            <input type="search" id="search-input-top" name="q" class="search-input-header" placeholder="ค้นหาข่าว..." required autocomplete="off">
+            <button type="submit" class="btn-primary btn-accessible" style="min-height:40px; padding: 0 15px;">ค้นหา</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Navigation Bar (WCAG 3.2.3 Consistent Navigation) -->
+      <nav class="nav-main" aria-label="เมนูหลักหมวดหมู่ข่าว">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></li>
+          <li class="nav-item"><a href="category.html?cat=politics" class="nav-link">การเมือง</a></li>
+          <li class="nav-item"><a href="category.html?cat=economy" class="nav-link">เศรษฐกิจ</a></li>
+          <li class="nav-item"><a href="category.html?cat=society" class="nav-link">สังคม</a></li>
+          <li class="nav-item"><a href="category.html?cat=sports" class="nav-link">กีฬา</a></li>
+          <li class="nav-item"><a href="category.html?cat=entertainment" class="nav-link">บันเทิง</a></li>
+          <li class="nav-item"><a href="category.html?cat=international" class="nav-link">ต่างประเทศ</a></li>
+          <li class="nav-item"><a href="video.html" class="nav-link">วิดีโอข่าว</a></li>
+          <li class="nav-item"><a href="search.html" class="nav-link">ค้นหาย้อนหลัง</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Body -->
+  <main id="main-content" class="container main-wrapper" tabindex="-1">
+    <div class="grid grid-main-sidebar">
+      
+      <!-- Left Column (News Stories) -->
+      <div class="content-left">
+        
+        <!-- Top Featured News (1 major story) -->
+        <section aria-label="ข่าวเด่นที่สุด" style="margin-bottom: 2.5rem;">
+          <h2 class="sr-only">ข่าวเด่นที่สุดวันนี้</h2>
+          <div class="card" style="flex-direction: row; min-height: 380px; flex-wrap: wrap;">
+            <div class="card-img-wrap" style="flex: 1 1 50%; padding-top: 0; min-height: 250px;">
+              <img src="images/bangkok_train.png" alt="รถไฟฟ้ารุ่นใหม่วิ่งผ่านสถานีกลางบางซื่อท่ามกลางแสงแดดจ้า" class="card-img">
+            </div>
+            <div class="card-body" style="flex: 1 1 45%; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span class="card-meta-tag" style="background-color: var(--brand-color); color: white;">ข่าวเด่นที่สุด</span>
+                <h3 class="card-title" style="font-size: 1.8rem; margin: 10px 0;">
+                  <a href="article.html?id=1">เปิดบริการรถไฟฟ้าสายใหม่สีเงิน เชื่อมโยงกรุงเทพฯ สู่ปริมณฑลอย่างไร้รอยต่อ เริ่มพรุ่งนี้เป็นต้นไป</a>
+                </h3>
+                <p class="card-excerpt">
+                  กรุงเทพมหานครเปิดตัวเส้นทางรถไฟฟ้าสายใหม่ล่าสุดอย่างเป็นทางการ โดยมีเป้าหมายเพื่อช่วยลดปัญหาจราจรติดขัด และเพิ่มทางเลือกในการเดินทางที่สะดวก รวดเร็ว และเป็นมิตรกับสิ่งแวดล้อมแก่ประชาชน...
+                </p>
+              </div>
+              <div class="card-meta">
+                <span>หมวดหมู่: <span style="font-weight:600;">เศรษฐกิจ</span></span>
+                <time datetime="2026-07-14T12:43:51+07:00">2 ชั่วโมงที่แล้ว</time>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Secondary News Row (4 stories) -->
+        <section aria-label="ข่าวเด่นรองลงมา" style="margin-bottom: 3rem;">
+          <h2 class="widget-title">ข่าวสำคัญเพิ่มเติม</h2>
+          <div class="grid grid-2">
+            
+            <!-- Secondary Item 1 -->
+            <div class="card">
+              <div class="card-img-wrap">
+                <svg class="card-img" viewBox="0 0 400 225" aria-hidden="true" style="background: #1e3a8a;">
+                  <rect width="100%" height="100%" fill="#1e3a8a"/>
+                  <text x="50%" y="50%" fill="#ffffff" font-size="20" text-anchor="middle" font-family="Prompt">ข่าวการเมือง</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="article.html?id=2">สภาฯ โหวตผ่านงบประมาณประจำปีฉลุย ท่ามกลางการอภิปรายอย่างเข้มข้นยาวนานกว่า 3 วัน</a>
+                </h3>
+                <div class="card-meta">
+                  <span class="card-meta-tag">การเมือง</span>
+                  <time datetime="2026-07-14T10:43:51+07:00">4 ชั่วโมงที่แล้ว</time>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Item 2 -->
+            <div class="card">
+              <div class="card-img-wrap">
+                <svg class="card-img" viewBox="0 0 400 225" aria-hidden="true" style="background: #10b981;">
+                  <rect width="100%" height="100%" fill="#10b981"/>
+                  <text x="50%" y="50%" fill="#ffffff" font-size="20" text-anchor="middle" font-family="Prompt">ข่าวต่างประเทศ</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="article.html?id=3">การประชุมสุดยอดความร่วมมือระดับโลกด้านสิ่งแวดล้อมเสร็จสิ้น คณะผู้นำร่วมลงนามข้อตกลงลดการปล่อยคาร์บอน</a>
+                </h3>
+                <div class="card-meta">
+                  <span class="card-meta-tag">ต่างประเทศ</span>
+                  <time datetime="2026-07-14T09:43:51+07:00">5 ชั่วโมงที่แล้ว</time>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Item 3 -->
+            <div class="card">
+              <div class="card-img-wrap">
+                <svg class="card-img" viewBox="0 0 400 225" aria-hidden="true" style="background: #f59e0b;">
+                  <rect width="100%" height="100%" fill="#f59e0b"/>
+                  <text x="50%" y="50%" fill="#ffffff" font-size="20" text-anchor="middle" font-family="Prompt">ข่าวกีฬา</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="article.html?id=4">โค้ชใหญ่ทีมชาติไทยให้สัมภาษณ์หลังชัยชนะอาเซียน ย้ำไม่ประมาทการเตรียมพร้อมทีมลุยคัดเลือกโอลิมปิก</a>
+                </h3>
+                <div class="card-meta">
+                  <span class="card-meta-tag">กีฬา</span>
+                  <time datetime="2026-07-14T08:43:51+07:00">6 ชั่วโมงที่แล้ว</time>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Item 4 -->
+            <div class="card">
+              <div class="card-img-wrap">
+                <svg class="card-img" viewBox="0 0 400 225" aria-hidden="true" style="background: #8b5cf6;">
+                  <rect width="100%" height="100%" fill="#8b5cf6"/>
+                  <text x="50%" y="50%" fill="#ffffff" font-size="20" text-anchor="middle" font-family="Prompt">ข่าวบันเทิง</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="article.html?id=5">เทศกาลหนังกรุงเทพฯ ครั้งที่ 10 ประกาศไลน์อัปภาพยนตร์เข้าฉายปีนี้ ดึงศิลปินระดับโลกเข้าร่วมพรมแดงคับคั่ง</a>
+                </h3>
+                <div class="card-meta">
+                  <span class="card-meta-tag">บันเทิง</span>
+                  <time datetime="2026-07-14T07:43:51+07:00">7 ชั่วโมงที่แล้ว</time>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Category Blocks Section (Each showing 5 stories) -->
+        <section aria-label="ข่าวย่อยตามหมวดหมู่" style="margin-bottom: 2rem;">
+          <h2 class="widget-title">ข่าวย่อยตามหมวดหมู่</h2>
+          <div class="grid grid-2">
+            
+            <!-- Category: การเมือง -->
+            <div class="category-block">
+              <div class="category-block-header">
+                <h3 class="category-block-title"><a href="category.html?cat=politics">การเมือง</a></h3>
+                <a href="category.html?cat=politics" aria-label="ดูข่าวการเมืองทั้งหมด">ดูทั้งหมด</a>
+              </div>
+              <div class="card" style="margin-bottom: 1rem; border: none; box-shadow: none;">
+                <div class="card-img-wrap" style="border-radius: 4px;">
+                  <svg class="card-img" viewBox="0 0 400 225" aria-hidden="true" style="background: #2b3a4a;">
+                    <rect width="100%" height="100%" fill="#2b3a4a"/>
+                    <text x="50%" y="50%" fill="#ffffff" font-size="16" text-anchor="middle" font-family="Prompt">ภาพประกอบ: สภารัฐสภา</text>
+                  </svg>
+                </div>
+                <h4 style="margin: 10px 0 5px 0; font-size: 1.05rem;">
+                  <a href="article.html?id=6" style="color: var(--text-primary); text-decoration: none;">เตรียมจัดเลือกตั้งผู้แทนพรรคการเมืองใหญ่ ส่องผู้สมัครตัวเต็งของขั้วฝ่ายค้าน</a>
+                </h4>
+                <small style="color: var(--text-muted);">8 ชั่วโมงที่แล้ว</small>
+              </div>
+              <ul class="category-block-list">
+                <li class="category-block-item">
+                  <a href="article.html?id=7" class="category-block-link">กมธ.กฎหมายรับฟังความคิดเห็นร่างแก้ไขพ.ร.บ. คุ้มครองผู้บริโภคฉบับใหม่</a>
+                  <br><small style="color: var(--text-muted);">10 ชั่วโมงที่แล้ว</small>
+                </li>
+                <li class="category-block-item">
+                  <a href="article.html?id=8" class="category-block-link">พรรคฝ่ายรัฐบาลจัดงานแถลงยักษ์ใหญ่ ชูแผนงานพัฒนาพื้นที่ภาคเหนือและใต้</a>
+                  <br><small style="color: var(--text-muted);">12 ชั่วโมงที่แล้ว</small>
+                </li>
+                <li class="category-block-item">
+                  <a href="article.html?id=9" class="category-block-link">จับตา อภิปรายนอกสัปดาห์ คาดมีการแฉเรื่องขบวนการรับส่วยในองค์กรรัฐ</a>
+                  <br><small style="color: var(--text-muted);">1 วันที่แล้ว</small>
+                </li>
+                <li class="category-block-item">
+                  <a href="article.html?id=10" class="category-block-link">ความเห็นนักวิชาการ วิเคราะห์การขยับย้ายพรรค ส.ส. แถวหน้า มีนัยยะอย่างไร</a>
+                  <br><small style="color: var(--text-muted);">2 วันที่แล้ว</small>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Category: เศรษฐกิจ -->
+            <div class="category-block">
+              <div class="category-block-header">
+                <h3 class="category-block-title"><a href="category.html?cat=economy">เศรษฐกิจ</a></h3>
+                <a href="category.html?cat=economy" aria-label="ดูข่าวเศรษฐกิจทั้งหมด">ดูทั้งหมด</a>
+              </div>
+              <div class="card" style="margin-bottom: 1rem; border: none; box-shadow: none;">
+                <div class="card-img-wrap" style="border-radius: 4px;">
+                  <svg class="card-img" viewBox="0 0 400 225" aria-hidden="true" style="background: #1c3d3d;">
+                    <rect width="100%" height="100%" fill="#1c3d3d"/>
+                    <text x="50%" y="50%" fill="#ffffff" font-size="16" text-anchor="middle" font-family="Prompt">ภาพประกอบ: ตลาดหุ้น</text>
+                  </svg>
+                </div>
+                <h4 style="margin: 10px 0 5px 0; font-size: 1.05rem;">
+                  <a href="article.html?id=11" style="color: var(--text-primary); text-decoration: none;">ดัชนีตลาดหุ้นไทยปิดบวกทำนิวไฮรอบปี รับปัจจัยหนุนมาตรการท่องเที่ยวรัฐบาล</a>
+                </h4>
+                <small style="color: var(--text-muted);">9 ชั่วโมงที่แล้ว</small>
+              </div>
+              <ul class="category-block-list">
+                <li class="category-block-item">
+                  <a href="article.html?id=12" class="category-block-link">นักลงทุนต่างชาติไหลเข้า ตลาดตราสารหนี้โตแรงเกือบ 8% ในเดือนล่าสุด</a>
+                  <br><small style="color: var(--text-muted);">11 ชั่วโมงที่แล้ว</small>
+                </li>
+                <li class="category-block-item">
+                  <a href="article.html?id=13" class="category-block-link">สมาคมผู้ผลิตส่งออกกังวล ค่าเงินบาทผันผวนแรง เรียกร้องธนาคารกลางดูแล</a>
+                  <br><small style="color: var(--text-muted);">13 ชั่วโมงที่แล้ว</small>
+                </li>
+                <li class="category-block-item">
+                  <a href="article.html?id=14" class="category-block-link">วิเคราะห์การลงทุนในสตาร์ทอัพไทยปี 2026 กลุ่มไหนมีสิทธิ์เป็นยูนิคอร์นตัวต่อไป</a>
+                  <br><small style="color: var(--text-muted);">1 วันที่แล้ว</small>
+                </li>
+                <li class="category-block-item">
+                  <a href="article.html?id=15" class="category-block-link">ราคาพลังงานโลกพุ่งสูงขึ้น ส่งผลกระทบผู้บริโภคและโครงสร้างราคาน้ำมันไทยอย่างไร</a>
+                  <br><small style="color: var(--text-muted);">3 วันที่แล้ว</small>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column (Sidebar Widgets) (WCAG 1.3.1, 2.4.6) -->
+      <aside class="sidebar" aria-label="ข้อมูลประกอบและข่าวยอดนิยม">
+        
+        <!-- Popular News Widget -->
+        <section class="widget" aria-label="ข่าวยอดนิยม 10 อันดับ">
+          <h3 class="widget-title">🔥 ข่าวยอดนิยม 10 อันดับ</h3>
+          <ol class="widget-popular-list">
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">1</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=1">เปิดบริการรถไฟฟ้าสายใหม่สีเงิน เชื่อมโยงกรุงเทพฯ สู่ปริมณฑล เริ่มพรุ่งนี้เป็นต้นไป</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">2</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=4">โค้ชใหญ่ทีมชาติไทยให้สัมภาษณ์หลังชัยชนะอาเซียน ย้ำเตรียมความพร้อมคัดเลือกโอลิมปิก</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">3</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=16">ประกาศกระทรวงมหาดไทย ขยายเวลายื่นชำระภาษีที่ดินและสิ่งปลูกสร้างปีภาษีนี้</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">4</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=6">เตรียมจัดเลือกตั้งผู้แทนพรรคการเมืองใหญ่ ส่องผู้สมัครตัวเต็งของขั้วฝ่ายค้าน</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">5</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=17">กทม. วางมาตรการรับมือฝุ่น PM2.5 เพิ่มการปลูกต้นไม้และจุดตรวจควันดำทั่วกรุง</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">6</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=5">เทศกาลหนังกรุงเทพฯ ครั้งที่ 10 ประกาศไลน์อัปดารานานาชาติที่มาร่วมงานพรมแดง</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">7</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=18">ตำรวจเตือนกลลวงใหม่แก๊งคอลเซ็นเตอร์ อ้างเป็นกรมบัญชีกลางแจกเงินเยียวยาผู้สูงอายุ</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">8</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=11">ดัชนีตลาดหุ้นไทยปิดบวกทำนิวไฮรอบปี รับมาตรการกระตุ้นจากรัฐบาล</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">9</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=19">พบแหล่งน้ำมันดิบแห่งใหม่ในอ่าวไทย คาดเพิ่มกำลังการผลิตพลังงานได้กว่า 15%</a>
+              </p>
+            </li>
+            <li class="widget-popular-item">
+              <span class="widget-popular-rank" aria-hidden="true">10</span>
+              <p class="widget-popular-title">
+                <a href="article.html?id=20">วิจารณ์ระอุ! ละครตอนจบฟอร์มยักษ์ทำผู้ชมผิดหวัง ชาวเน็ตแห่แฮชแท็กวิจารณ์บท</a>
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Gold Price and Exchange rate widget (WCAG 1.3.1, 1.4.1 Color usage) -->
+        <section class="widget" aria-label="ราคาทองและอัตราแลกเปลี่ยน">
+          <h3 class="widget-title">💰 อัตราการเงินและราคาทอง</h3>
+          
+          <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">ราคาทองคำแท่ง (สมาคมค้าทองคำ)</h4>
+          <div class="widget-grid-data" style="margin-bottom: 1.5rem;">
+            <div class="widget-data-card">
+              <div>รับซื้อ (บาท)</div>
+              <div class="widget-data-val">41,200</div>
+              <div class="widget-data-change text-up">▲ +100 <span class="sr-only">บาท เพิ่มขึ้น</span></div>
+            </div>
+            <div class="widget-data-card">
+              <div>ขายออก (บาท)</div>
+              <div class="widget-data-val">41,300</div>
+              <div class="widget-data-change text-up">▲ +100 <span class="sr-only">บาท เพิ่มขึ้น</span></div>
+            </div>
+          </div>
+
+          <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">อัตราแลกเปลี่ยนเงินตราต่างประเทศ</h4>
+          <div class="widget-grid-data">
+            <div class="widget-data-card">
+              <div>USD / THB</div>
+              <div class="widget-data-val">36.25</div>
+              <div class="widget-data-change text-down">▼ -0.12 <span class="sr-only">บาท ลดลง</span></div>
+            </div>
+            <div class="widget-data-card">
+              <div>EUR / THB</div>
+              <div class="widget-data-val">39.10</div>
+              <div class="widget-data-change text-up">▲ +0.05 <span class="sr-only">บาท เพิ่มขึ้น</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weather Widget -->
+        <section class="widget weather-widget" aria-label="รายงานสภาพอากาศ">
+          <h3 class="widget-title" style="text-align: left;">☀️ พยากรณ์อากาศ</h3>
+          <div style="font-weight: 600; font-size: 1.1rem;">กรุงเทพมหานครและปริมณฑล</div>
+          <div class="weather-temp">32°C</div>
+          <div style="font-weight: 500;">มีเมฆบางส่วน (ท้องฟ้าโปร่ง)</div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px;">
+            ความชื้นสัมพัทธ์: 65% | ความเร็วลม: 12 กม./ชม.<br>
+            ดัชนี UV: 9 (สูงมาก) แนะนำสวมครีมกันแดดและร่ม
+          </div>
+        </section>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer-main">
+    <div class="container footer-inner">
+      <div>
+        <p style="font-weight: bold; margin-bottom: 5px;">สำนักข่าว ไทยนิวส์ 24</p>
+        <p style="font-size: 0.85rem; margin: 0;">© 2026 ไทยนิวส์ 24. สงวนลิขสิทธิ์ทั้งหมดตามกฎหมายการคุ้มครองสิทธิ์</p>
+      </div>
+      <div>
+        <ul class="footer-links" aria-label="ลิงก์ข้อมูลและนโยบายของเว็บไซต์">
+          <li><a href="index.html" class="footer-link">หน้าแรก</a></li>
+          <li><a href="search.html" class="footer-link">ค้นหาข่าวย้อนหลัง</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าตัวอย่างแผนผังเว็บไซต์')">แผนผังเว็บไซต์</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย (Accessibility)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

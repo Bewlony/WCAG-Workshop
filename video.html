@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วิดีโอข่าวประชาสัมพันธ์ — ไทยนิวส์ 24</title>
+  <meta name="description" content="ดูวิดีโอรายงานข่าวประชาสัมพันธ์ เจาะลึกสถานการณ์เด่นวันนี้ พร้อมซับไตเติลภาษาไทยและบทถอดเสียงฉบับเต็ม">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">ข้ามไปเนื้อหาหลัก (Skip to main content)</a>
+
+  <!-- Accessibility Control Bar -->
+  <div class="acc-control-bar" aria-label="เครื่องมือช่วยเหลือการเข้าถึง">
+    <div class="container acc-control-inner">
+      <div class="acc-group">
+        <span>ปรับระดับขนาดอักษร:</span>
+        <button id="font-size-normal" class="acc-btn" aria-label="ขนาดอักษรปกติ" aria-pressed="true">ก</button>
+        <button id="font-size-medium" class="acc-btn" aria-label="ขนาดอักษรปานกลาง (ใหญ่ขึ้น 10%)" aria-pressed="false">ก+</button>
+        <button id="font-size-large" class="acc-btn" aria-label="ขนาดอักษรขนาดใหญ่ (ใหญ่ขึ้น 20%)" aria-pressed="false">ก++</button>
+      </div>
+      <div class="acc-group">
+        <button id="theme-toggle" class="acc-btn btn-accessible" aria-label="สลับเป็นโหมดคอนทราสต์สูง/สีมืด" aria-pressed="false">
+          🌙 โหมดคอนทราสต์สูง (มืด)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <header class="header-main">
+    <div class="container">
+      <div class="header-top">
+        <div class="logo-area">
+          <img src="images/logo.png" alt="โลโก้ไทยนิวส์ 24" class="logo-img">
+          <a href="index.html" class="logo-title" aria-label="ไทยนิวส์ 24 หน้าแรก">ไทยนิวส์ 24</a>
+        </div>
+        <div class="date-area">
+          <span id="current-date-display" aria-live="polite">กำลังโหลดวันที่...</span>
+        </div>
+        <div class="search-area">
+          <form action="search.html" method="GET" class="search-form-header" role="search" aria-label="ค้นหาภายในเว็บไซต์">
+            <label for="search-input-top" class="sr-only">ค้นหาข่าว</label>
+            <input type="search" id="search-input-top" name="q" class="search-input-header" placeholder="ค้นหาข่าว..." required autocomplete="off">
+            <button type="submit" class="btn-primary btn-accessible" style="min-height:40px; padding: 0 15px;">ค้นหา</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="nav-main" aria-label="เมนูหลักหมวดหมู่ข่าว">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></li>
+          <li class="nav-item"><a href="category.html?cat=politics" class="nav-link">การเมือง</a></li>
+          <li class="nav-item"><a href="category.html?cat=economy" class="nav-link">เศรษฐกิจ</a></li>
+          <li class="nav-item"><a href="category.html?cat=society" class="nav-link">สังคม</a></li>
+          <li class="nav-item"><a href="category.html?cat=sports" class="nav-link">กีฬา</a></li>
+          <li class="nav-item"><a href="category.html?cat=entertainment" class="nav-link">บันเทิง</a></li>
+          <li class="nav-item"><a href="category.html?cat=international" class="nav-link">ต่างประเทศ</a></li>
+          <li class="nav-item"><a href="video.html" class="nav-link">วิดีโอข่าว</a></li>
+          <li class="nav-item"><a href="search.html" class="nav-link">ค้นหาย้อนหลัง</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Global status messages (WCAG 4.1.3 polite status update) -->
+  <div id="video-toast-status" role="status" aria-live="polite" class="sr-only"></div>
+
+  <!-- Main Content Body -->
+  <main id="main-content" class="container main-wrapper" tabindex="-1">
+    <h1 style="margin-bottom: 1.5rem;">วิดีโอข่าวเด่นสถานการณ์วันนี้</h1>
+    
+    <div class="grid grid-main-sidebar">
+      
+      <!-- Left Column (Accessible Video Player & Info) -->
+      <div class="content-left">
+        
+        <!-- Accessible Custom Mock Video Player (WCAG 1.2.2/2.1.1/2.2.2) -->
+        <section aria-label="วิดีโอข่าวหลัก">
+          <div class="video-player-wrapper" id="player-wrapper">
+            <!-- Simulated Video Screen (Using a CSS/Canvas Graphic for reliability in sandbox) -->
+            <div id="video-screen" style="width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#111827; position:relative; overflow:hidden;">
+              
+              <!-- Custom Subtitles/Captions Overlay (WCAG 1.2.2) -->
+              <div class="custom-captions-overlay" id="captions-overlay" style="display:block;">
+                <span class="custom-captions-text" id="captions-text">กดปุ่มเล่นด้านล่างเพื่อเริ่มรายงานข่าวประชาสัมพันธ์</span>
+              </div>
+              
+              <!-- Video Graphics (Visual Feedback) -->
+              <div id="play-symbol" aria-hidden="true" style="font-size: 4rem; color: rgba(255,255,255,0.7); pointer-events:none;">▶️</div>
+              <div id="playback-timer" style="position:absolute; top:15px; left:15px; color:#fff; font-size: 0.9rem; font-family:monospace; background:rgba(0,0,0,0.5); padding:2px 8px; border-radius:4px;">0:00 / 0:15</div>
+              <div id="current-title-overlay" style="position:absolute; top:15px; right:15px; color:#fff; font-size: 0.85rem; background:var(--brand-color); padding:2px 8px; border-radius:4px;">ข่าวด่วน 24</div>
+            </div>
+
+            <!-- Custom Video Controls Overlay (WCAG 2.1.1 Keyboard Navigable) -->
+            <div class="video-controls-overlay" aria-label="แถบควบคุมวิดีโอ">
+              <button type="button" id="play-pause-btn" class="video-control-btn btn-accessible" aria-label="เล่นวิดีโอ">▶️</button>
+              
+              <!-- Progress bar (simulating track slider) -->
+              <div id="progress-bar-container" class="video-progress-bar" role="slider" aria-label="ตำแหน่งการเล่นวิดีโอ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div id="progress-bar-fill" class="video-progress-fill"></div>
+              </div>
+              
+              <!-- Closed Caption toggle -->
+              <button type="button" id="toggle-subtitles-btn" class="video-control-btn btn-accessible" aria-label="ปิดซับไตเติลภาษาไทย" aria-pressed="true" style="font-weight:bold;">CC</button>
+              
+              <!-- Speaker sound toggle -->
+              <button type="button" id="toggle-mute-btn" class="video-control-btn btn-accessible" aria-label="ปิดเสียง">🔊</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Video Meta & Description -->
+        <section class="video-info-box" aria-labelledby="current-video-title">
+          <h2 id="current-video-title" class="video-title">รายงานพิเศษ: สัมภาษณ์ความคืบหน้าการทดสอบความปลอดภัยรถไฟฟ้าสีเงินสายใหม่</h2>
+          <div class="video-meta">
+            <span>👁️ ยอดเข้าชม <strong id="current-video-views">15,230</strong> ครั้ง</span>
+            <span aria-hidden="true">|</span>
+            <span>📅 อัปโหลดเมื่อ: <strong id="current-video-date">2 ชั่วโมงที่แล้ว</strong></span>
+          </div>
+
+          <!-- Video Summary (Accessible alternative for Deaf-Blind or users who prefer reading - WCAG 1.2.1/1.2.8) -->
+          <div class="video-transcript-box">
+            <h3 id="transcript-heading" class="video-transcript-title">📝 บทสรุปและคำบรรยายเนื้อหาวิดีโอแบบละเอียด</h3>
+            <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom: 12px;">(จัดทำขึ้นเพื่อความเท่าเทียมสำหรับผู้ใช้ที่ไม่สะดวกรับชมหรือรับฟังข้อมูลผ่านสื่อเสียง/ภาพเคลื่อนไหว)</p>
+            <div id="video-transcript-text" style="background:var(--bg-tertiary); padding:1rem; border-radius:6px; font-size: 0.95rem; border-left: 3px solid var(--brand-color); line-height: 1.7;">
+              <strong>บทถอดเสียงรายงานข่าวประชาสัมพันธ์หลัก:</strong><br>
+              <strong>ผู้ประกาศข่าว:</strong> "สวัสดีครับ ยินดีต้อนรับเข้าสู่รายการ ไทยนิวส์ 24 เจาะลึกข่าวเด่น วันนี้ทางทีมผู้สื่อข่าวกำลังเดินทางลงพื้นที่พิกัดทดสอบสถานีรถไฟฟ้าสายสีเงินใหม่ที่เตรียมเปิดให้ขึ้นชมเป็นทางการวันพรุ่งนี้"<br>
+              <strong>วิศวกรผู้ดูแลระบบ:</strong> "ทางเราได้ดำเนินการทดสอบทางวิ่งและสัญญาณไฟความปลอดภัยของโบกี้ทั้งหมดแล้ว มีเสถียรภาพการขับเคลื่อนระบบควบคุมอัตโนมัติที่ดี ปราศจากเหตุขัดข้องทางไฟฟ้าใดๆ ทุกท่านเดินทางได้มั่นใจครับ"
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column (Playlist & Autoplay Controls) -->
+      <aside class="playlist-widget" aria-labelledby="playlist-section-title">
+        <div class="playlist-header">
+          <h2 id="playlist-section-title" class="playlist-title">📺 เพลย์ลิสต์วิดีโอถัดไป</h2>
+        </div>
+
+        <!-- Autoplay next toggle (WCAG 2.2.2 control autoplay) -->
+        <div style="margin-bottom: 15px; display:flex; justify-content:space-between; align-items:center; background:var(--bg-tertiary); padding: 8px 12px; border-radius:6px;">
+          <label for="autoplay-switch" style="font-weight:600; font-size:0.875rem;">เล่นวิดีโอถัดไปอัตโนมัติ (Autoplay):</label>
+          <input type="checkbox" id="autoplay-switch" checked style="width:20px; height:20px; cursor:pointer;" aria-label="สลับโหมดเปิด/ปิดการเล่นวิดีโอถัดไปอัตโนมัติ">
+        </div>
+
+        <!-- Playlist of 10 items (WCAG 2.5.8 Touch Target) -->
+        <ul id="playlist-container" class="playlist-list" aria-label="รายชื่อวิดีโอประกอบในเพลย์ลิสต์">
+          <!-- Populated by JS -->
+        </ul>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer-main">
+    <div class="container footer-inner">
+      <div>
+        <p style="font-weight: bold; margin-bottom: 5px;">สำนักข่าว ไทยนิวส์ 24</p>
+        <p style="font-size: 0.85rem; margin: 0;">© 2026 ไทยนิวส์ 24. สงวนลิขสิทธิ์ทั้งหมดตามกฎหมายการคุ้มครองสิทธิ์</p>
+      </div>
+      <div>
+        <ul class="footer-links" aria-label="ลิงก์ข้อมูลและนโยบายของเว็บไซต์">
+          <li><a href="index.html" class="footer-link">หน้าแรก</a></li>
+          <li><a href="search.html" class="footer-link">ค้นหาข่า้อนหลัง</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าตัวอย่างแผนผังเว็บไซต์')">แผนผังเว็บไซต์</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย (Accessibility)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Playlist Mock Database (10 clips)
+    const playlistData = [
+      {
+        id: 0,
+        title: "รายงานพิเศษ: สัมภาษณ์ความคืบหน้าการทดสอบความปลอดภัยรถไฟฟ้าสีเงินสายใหม่",
+        views: "15,230",
+        date: "2 ชั่วโมงที่แล้ว",
+        subtitles: [
+          { time: 0, text: "📢 ผู้ประกาศข่าว: สวัสดีครับ ยินดีต้อนรับเข้าสู่รายการ ไทยนิวส์ 24 เจาะลึกข่าวเด่น" },
+          { time: 3, text: "🚄 วันนี้ทางทีมผู้สื่อข่าวกำลังเดินทางลงพื้นที่พิกัดทดสอบสถานีรถไฟฟ้าสายสีเงินใหม่" },
+          { time: 7, text: "🚧 ที่เตรียมเปิดให้ทดลองนั่งรถขบวนแรกแบบสาธารณะฟรีวันพรุ่งนี้แล้ว" },
+          { time: 10, text: "👷 วิศวกร: ทางเราทดสอบรางและระบบสัญญาณปลอดภัย 100% มั่นใจเดินทางได้สบายครับ" }
+        ],
+        transcript: "<strong>ผู้ประกาศข่าว:</strong> \"สวัสดีครับ ยินดีต้อนรับเข้าสู่รายการ ไทยนิวส์ 24 เจาะลึกข่าวเด่น วันนี้ทางทีมผู้สื่อข่าวกำลังเดินทางลงพื้นที่พิกัดทดสอบสถานีรถไฟฟ้าสายสีเงินใหม่ที่เตรียมเปิดให้ขึ้นชมเป็นทางการวันพรุ่งนี้\"<br><strong>วิศวกรผู้ดูแลระบบ:</strong> \"ทางเราได้ดำเนินการทดสอบทางวิ่งและสัญญาณไฟความปลอดภัยของโบกี้ทั้งหมดแล้ว มีเสถียรภาพการขับเคลื่อนระบบควบคุมอัตโนมัติที่ดี ปราศจากเหตุขัดข้องทางไฟฟ้าใดๆ ทุกท่านเดินทางได้มั่นใจครับ\"",
+        thumbColor: "#1e3a8a"
+      },
+      {
+        id: 1,
+        title: "วิเคราะห์การโหวตผ่านร่างงบประมาณแผ่นดิน นโยบายกู้เงินสามแสนล้านกระตุ้นดัชนีคลัง",
+        views: "8,920",
+        date: "4 ชั่วโมงที่แล้ว",
+        subtitles: [
+          { time: 0, text: "🎙️ พิธีกร: วิเคราะห์การโหวตผ่านร่างงบประมาณแผ่นดินฉลุยสามวาระ" },
+          { time: 4, text: "🏦 ประเมินกันว่างบกู้เงินจำนวนสามแสนล้านบาท จะกระตุ้นตลาดและอุตสาหกรรมในประเทศอย่างไร" },
+          { time: 9, text: "💼 นักวิเคราะห์สภา: แน่นอนว่าช่วยเรื่องโครงสร้างพื้นฐานระยะยาว แต่วินัยคลังก็ห้ามมองข้ามครับ" }
+        ],
+        transcript: "<strong>ผู้ดำเนินรายการ:</strong> \"เจาะลึกงบประมาณกระตุ้นเศรษฐกิจใหม่หลังรัฐสภาโหวตผ่านฉลุย สภาวะคล่องทางการเงินจะพุ่งเป้าไปที่จุดใด\"<br><strong>นักเศรษฐศาสตร์:</strong> \"งบประมาณนี้มุ่งยกระดับโครงข่ายสัญจรและคมนาคมทางรางเป็นหลัก ซึ่งจะกระจายจ้างงานไปยังผู้รับเหมารายย่อยจำนวนมากในภูมิภาค\"",
+        thumbColor: "#0f766e"
+      },
+      {
+        id: 2,
+        title: "บรรยากาศกองทัพเสื้อสีน้ำเงิน ลุยซ้อมหนักสนามหลวงก่อนชิงแชมป์ถ้วยใหญ่เสาร์นี้",
+        views: "12,400",
+        date: "6 ชั่วโมงที่แล้ว",
+        subtitles: [
+          { time: 0, text: "⚽ ผู้สื่อข่าวกีฬา: บรรยากาศกองทัพเสื้อสีน้ำเงินสโมสรซ้อมหนักวันสุดท้าย" },
+          { time: 4, text: "🏆 โค้ชเผยสภาพความฟิตผู้เล่นเกินร้อย พร้อมล่าแชมป์ถ้วยสำคัญในวันเสาร์นี้" },
+          { time: 9, text: "🏃 ผู้เล่นหลัก: พวกเรามุ่งมั่นเต็มที่ แฟนบอลส่งแรงเชียร์ขอบสนามกันเยอะๆ นะครับ" }
+        ],
+        transcript: "<strong>ผู้สื่อข่าวสนาม:</strong> \"รายงานความพร้อมทัพนักกีฬาก่อนนัดชิงชนะเลิศช่วงบ่ายวันเสาร์ บรรยากาศในสนามฝึกซ้อมเป็นไปอย่างคึกคัก\"<br><strong>หัวหน้าโค้ช:</strong> \"แท็กติกวันนี้เน้นการขึ้นเกมเร็วทางปีกและการคุมโซนแดนกลาง มั่นใจทีมจะสร้างผลงานประทับใจแฟนบอลครับ\"",
+        thumbColor: "#b91c1c"
+      },
+      {
+        id: 3,
+        title: "สัมภาษณ์สดผู้ว่าฯ กทม. แผนขยายแนวกันฝุ่นและปลูกสวนป่าเพิ่ม 10 แห่งทั่วพระนคร",
+        views: "6,210",
+        date: "1 วันที่แล้ว",
+        subtitles: [
+          { time: 0, text: "🌳 ผู้สื่อข่าว: สัมภาษณ์สดผู้ว่าราชการกรุงเทพมหานคร แถลงนโยบายสีเขียวใหม่" },
+          { time: 4, text: "🏙️ ผู้ว่าฯ: กทม. มุ่งมั่นสร้างสวนสาธารณะเพิ่ม 10 แห่ง เพื่อเป็นแนวกันฝุ่นฝอยขนาดเล็ก PM2.5" },
+          { time: 9, text: "🧤 พร้อมรณรงค์ขอความร่วมมือผู้ใช้รถยนต์ส่วนบุคคล หมั่นเช็กสภาพกรองน้ำมันท่อไอเสียสม่ำเสมอ" }
+        ],
+        transcript: "<strong>ผู้ดำเนินรายการ:</strong> \"กทม. ประกาศขยายพื้นที่สีเขียวสู้มลพิษทางอากาศ ผู้ว่าราชการมีวิสัยทัศน์อย่างไรบ้าง\"<br><strong>ผู้ว่าฯ กทม.:</strong> \"สวนป่าสาธารณะทั้ง 10 แห่งจะไม่ได้ทำหน้าที่แค่ที่พักผ่อนหย่อนใจ แต่จะเป็นปอดทำหน้าที่ซับฝุ่นและสิ่งสกปรกในพื้นที่เศรษฐกิจแออัด\"",
+        thumbColor: "#15803d"
+      },
+      {
+        id: 4,
+        title: "โชว์พิเศษมินิคอนเสิร์ตศิลปินเกาหลีชื่อดัง เดินพรมแดงเทศกาลหนังกรุงเทพฯ คืนวานนี้",
+        views: "24,800",
+        date: "1 วันที่แล้ว",
+        subtitles: [
+          { time: 0, text: "🎵 พิธีกร: บรรยากาศพรมแดงสุดร้อนแรงในงานเทศกาลภาพยนตร์นานาชาติกรุงเทพฯ" },
+          { time: 4, text: "✨ ศิลปินกลุ่มชื่อดังจากโซลเยือนไทย ร่วมสร้างรอยยิ้มและมินิคอนเสิร์ตเซอร์ไพรส์แฟนคลับ" },
+          { time: 9, text: "🎤 สมาชิกวง: ดีใจมากที่ได้กลับมาเจอแฟนเพลงชาวไทยอีกครั้ง เสียงเชียร์วันนี้ดังอบอุ่นมากครับ" }
+        ],
+        transcript: "<strong>ผู้ดำเนินรายการ:</strong> \"รายงานสีสันจากขอบพรมแดงเทศกาลหนังกรุงเทพฯ บรรยากาศอบอวลไปด้วยเสียงกรี๊ดต้อนรับดาราระดับโลก\"<br><strong>ตัวแทนศิลปิน:</strong> \"พวกเราซาบซึ้งใจกับความรักและการสนับสนุนจากคนไทย หวังว่าทุกท่านจะสนุกไปกับโชว์พิเศษค่ำคืนนี้\"",
+        thumbColor: "#a21caf"
+      },
+      {
+        id: 5,
+        title: "รายงานสภาพน้ำท่วมฉับพลัน พื้นที่เกษตรริมแม่น้ำยม เจ้าหน้าที่เตือนยกของขึ้นที่สูง",
+        views: "9,420",
+        date: "2 วันที่แล้ว",
+        subtitles: [
+          { time: 0, text: "🌧️ รายงานด่วน: ระดับน้ำยมเอ่อล้นเข้าท่วมพื้นที่การเกษตรกว่าสองร้อยไร่" },
+          { time: 4, text: "📢 เจ้าหน้าที่กู้ภัย: เตือนประชาชนริมฝั่ง ยกสิ่งของ สัตว์เลี้ยง และปลั๊กไฟขึ้นสู่ที่สูงโดยเร็วที่สุด" },
+          { time: 9, text: "⛵ คาดมวลน้ำระลอกใหญ่กำลังผ่านตัวอำเภอเมืองในอีก 24 ชั่วโมงข้างหน้านี้" }
+        ],
+        transcript: "<strong>ผู้รายงานภัยพิบัติ:</strong> \"เกาะติดสถานการณ์น้ำท่วมฉับพลันในลุ่มน้ำยม ระดับน้ำยังคงเพิ่มระดับเฉลี่ยชั่วโมงละห้าเซนติเมตร\"<br><strong>หัวหน้าป้องกันภัยพิบัติ:</strong> \"เราได้จัดเตรียมเต็นท์อพยพชั่วคราวและน้ำดื่มสะอาดรองรับชาวบ้านในเขตลุ่มต่ำแล้ว แนะนำเลี่ยงสัญจรเส้นทางคันกั้นน้ำชำรุด\"",
+        thumbColor: "#ea580c"
+      },
+      {
+        id: 6,
+        title: "เปิดโปงแก๊งหลอกโอนเงิน อ้างข้อมูลประวัติวัคซีน กรมควบคุมโรคแจ้งสติก่อนกดลิงก์",
+        views: "18,900",
+        date: "3 วันที่แล้ว",
+        subtitles: [
+          { time: 0, text: "🛡️ ตำรวจเตือนภัย: พบมิจฉาชีพสร้างกลวิธีใหม่ อ้างตรวจสอบประวัติการฉีดวัคซีนรัฐบาล" },
+          { time: 5, text: "⚠️ กรมควบคุมโรคแจ้งเตือน: ทางเจ้าหน้าที่ไม่มีนโยบายส่งข้อความ SMS พ่วงลิงก์ให้ดาวน์โหลดแอปใดๆ" },
+          { time: 10, text: "❌ หากเจอข้อความพ่วงลิงก์หน้าตาต้องสงสัย ขอความร่วมมือลบข้อความทิ้งทันที อย่าใส่ข้อมูลส่วนตัว" }
+        ],
+        transcript: "<strong>ผู้ดำเนินรายการ:</strong> \"เตือนภัยคุกคามทางไซเบอร์ที่กำลังระบาด หน่วงงานรัฐร่วมชี้แจงเพื่อป้องกันความเสียหายต่อทรัพย์สินประชาชน\"<br><strong>โฆษกสำนักงานตำรวจ:</strong> \"แอปพลิเคชันปลอมเหล่านี้มักล่อลวงให้เหยื่ออนุญาตควบคุมหน้าจอระยะไกล ซึ่งจะนำไปสู่การโอนเงินออกจากแอปธนาคารโดยเจ้าตัวไม่รู้เรื่อง\"",
+        thumbColor: "#334155"
+      },
+      {
+        id: 7,
+        title: "กระแสวิจารณ์ระอุ บทสรุปตอนจบละครฟอร์มยักษ์ทำแฟนคลับเคืองแฮชแท็กติดเทรนด์โลก",
+        views: "31,200",
+        date: "3 วันที่แล้ว",
+        subtitles: [
+          { time: 0, text: "📺 ข่าวบันเทิงออนไลน์: วิจารณ์ยับ ละครฟอร์มยักษ์ถึงตอนจบขัดใจคนดูส่งผลแฮชแท็กระอุข้ามคืน" },
+          { time: 5, text: "💬 แฟนละครเผย: การขมวดปมตัวละครรีบเกินไป และหักมุมโดยไร้เหตุผลรองรับ ทำให้หมดอรรถรส" },
+          { time: 10, text: "🎬 ด้านผู้กำกับโพสต์น้อมรับคำวิจารณ์ พร้อมนำข้อบกพร่องไปพัฒนาปรับปรุงงานเรื่องถัดไปให้ดียิ่งขึ้น" }
+        ],
+        transcript: "<strong>ผู้สื่อข่าวบันเทิง:</strong> \"เกาะติดประเด็นร้อนหลังฉายตอนอวสาน ละครดราม่าฟอร์มยักษ์เรตติ้งทะลุจอแต่กระแสวิจารณ์เชิงลบหนาหู\"<br><strong>นักวิจารณ์สื่อมวลชน:</strong> \"นี่เป็นบทเรียนสำคัญของการเขียนบทละครยุคใหม่ที่คนดูไม่ได้ยึดติดแค่พระเอกนางเอก แต่ให้ความสำคัญกับเหตุผลและการเดินทางของตัวละคร\"",
+        thumbColor: "#db2777"
+      },
+      {
+        id: 8,
+        title: "กรมปศุสัตว์ลุยจัดแคมเปญฉีดวัคซีนป้องกันโรคพิษสุนัขบ้าฟรีทุกอำเภอ เริ่มสัปดาห์นี้",
+        views: "4,200",
+        date: "4 วันที่แล้ว",
+        subtitles: [
+          { time: 0, text: "🐾 ข่าวสาธารณสุข: กรมปศุสัตว์เริ่มต้นสัปดาห์รณรงค์สัตว์เลี้ยงปลอดภัยปลอดพิษสุนัขบ้า" },
+          { time: 4, text: "💉 เจ้าหน้าที่ชี้แจง: ประชาชนสามารถนำสุนัขและแมวอายุเกินสามเดือน ไปรับบริการวัคซีนฟรีได้ทุกจุดท้องถิ่น" },
+          { time: 9, text: "🏥 เพื่อสร้างภูมิคุ้มกันหมู่และช่วยลดสถิติความสูญเสียจากโรคติดต่อสู่คนในฤดูฝนนี้" }
+        ],
+        transcript: "<strong>ผู้ประกาศข่าว:</strong> \"กระทรวงสาธารณสุขจับมือองค์กรปกครองท้องถิ่น จัดโครงการวัคซีนป้องกันสุนัขบ้าประจำปีเพื่อลดอัตราติดเชื้อ\"<br><strong>สัตวแพทย์บริการ:</strong> \"โรคพิษสุนัขบ้าป้องกันได้ 100% ด้วยการฉีดวัคซีนประจำปี แนะนำเจ้าของอย่านิ่งนอนใจ นำน้องๆ มารับสิทธิ์ประโยชน์กันถ้วนหน้าครับ\"",
+        thumbColor: "#0284c7"
+      },
+      {
+        id: 9,
+        title: "เปิดใจช่างฝีมือไทย ผู้อยู่เบื้องหลังงานแกะสลักกระจกวิหารแก้วรางวัลศิลปกรรมทองคำ",
+        views: "5,300",
+        date: "5 วันที่แล้ว",
+        subtitles: [
+          { time: 0, text: "🎨 เจาะลึกบุคคลเด่น: เปิดใจช่างฝีมือไทยผู้เชี่ยวชาญศิลปะลายกระจกประยุกต์โบราณ" },
+          { time: 4, text: "🏛️ หลังสร้างผลงานแกะสลักรอบบานประตูวิหารแก้วจนได้รับโล่เกียรติยศระดับชาติ" },
+          { time: 9, text: "🖌️ ช่างแกะสลัก: ผมหวังให้เยาวชนรุ่นใหม่มาสืบสานงานศิลปะแขนงนี้ต่อไป ก่อนที่ตำราดั้งเดิมจะเลือนหาย" }
+        ],
+        transcript: "<strong>ผู้ดำเนินรายการ:</strong> \"คุยกับศิลปินไทยระดับครู ผู้รังสรรค์ประติมากรรมกระจกสีประดับวัดโบราณยาวนานกว่าสี่สิบปี\"<br><strong>อาจารย์ศิลปกรรม:</strong> \"งานนี้ต้องการสมาธิสูงและการลงน้ำหนักมือที่พอดี การแกะกระจกแต่ละชิ้นใช้เวลานับเดือน ทุ่มเทแรงกายเพื่ออนุรักษ์รากเหง้าแผ่นดิน\"",
+        thumbColor: "#4f46e5"
+      }
+    ];
+
+    // State Variables
+    let currentClipIndex = 0;
+    let isPlaying = false;
+    let isMuted = false;
+    let captionsEnabled = true;
+    let playTimerInterval = null;
+    let playbackSeconds = 0;
+    const clipDuration = 15; // All mock clips are 15 seconds long
+
+    // DOM Elements
+    const playlistContainer = document.getElementById('playlist-container');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const toggleSubtitlesBtn = document.getElementById('toggle-subtitles-btn');
+    const toggleMuteBtn = document.getElementById('toggle-mute-btn');
+    const progressBarContainer = document.getElementById('progress-bar-container');
+    const progressBarFill = document.getElementById('progress-bar-fill');
+    const captionsText = document.getElementById('captions-text');
+    const captionsOverlay = document.getElementById('captions-overlay');
+    const playSymbol = document.getElementById('play-symbol');
+    const playbackTimerDisplay = document.getElementById('playback-timer');
+    const videoScreen = document.getElementById('video-screen');
+
+    const videoTitle = document.getElementById('current-video-title');
+    const videoViews = document.getElementById('current-video-views');
+    const videoDate = document.getElementById('current-video-date');
+    const videoTranscript = document.getElementById('video-transcript-text');
+    const toastStatus = document.getElementById('video-toast-status');
+    const autoplaySwitch = document.getElementById('autoplay-switch');
+
+    // Initialize Playlist rendering
+    function renderPlaylist() {
+      playlistContainer.innerHTML = '';
+      playlistData.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = `playlist-item ${index === currentClipIndex ? 'active' : ''}`;
+        if (index === currentClipIndex) {
+          li.setAttribute('aria-current', 'true');
+        }
+
+        li.innerHTML = `
+          <button type="button" class="playlist-btn" aria-label="เล่นวิดีโอที่ ${index+1}: ${item.title}">
+            <div class="playlist-thumb-wrap">
+              <svg class="playlist-thumb" viewBox="0 0 80 45" aria-hidden="true" style="background:${item.thumbColor}">
+                <rect width="100%" height="100%" fill="${item.thumbColor}"/>
+                <polygon points="35,15 50,22.5 35,30" fill="#ffffff"/>
+              </svg>
+            </div>
+            <div class="playlist-item-info">
+              <div class="playlist-item-title">${item.title}</div>
+              ${index === currentClipIndex ? '<span class="playlist-item-playing">กำลังเล่น (Now Playing)</span>' : ''}
+              <div class="playlist-item-meta">👁️ ${item.views} ครั้ง | 📅 ${item.date}</div>
+            </div>
+          </button>
+        `;
+
+        li.querySelector('button').addEventListener('click', () => {
+          selectVideo(index);
+        });
+
+        playlistContainer.appendChild(li);
+      });
+    }
+
+    // Select Video
+    function selectVideo(index) {
+      // Stop current playback
+      pauseVideo();
+      
+      currentClipIndex = index;
+      playbackSeconds = 0;
+      
+      // Update DOM Info
+      const activeClip = playlistData[currentClipIndex];
+      videoTitle.textContent = activeClip.title;
+      videoViews.textContent = activeClip.views;
+      videoDate.textContent = activeClip.date;
+      videoTranscript.innerHTML = activeClip.transcript;
+      
+      // Update screen overlay colors
+      videoScreen.style.backgroundColor = activeClip.thumbColor;
+      document.getElementById('current-title-overlay').textContent = `คลิปที่ ${index + 1}`;
+
+      // Reset progress
+      updateProgressBar();
+      
+      // Re-render playlist visual markers
+      renderPlaylist();
+
+      // Announce load to screen reader
+      toastStatus.textContent = `โหลดวิดีโอสำเร็จ: ${activeClip.title}`;
+
+      // Auto start playing
+      playVideo();
+    }
+
+    // Play/Pause Controllers
+    function playVideo() {
+      isPlaying = true;
+      playPauseBtn.innerHTML = '⏸️';
+      playPauseBtn.setAttribute('aria-label', 'หยุดวิดีโอ');
+      playSymbol.style.display = 'none';
+      toastStatus.textContent = 'กำลังเล่นวิดีโอ';
+
+      // Start ticker interval
+      if (playTimerInterval) clearInterval(playTimerInterval);
+      playTimerInterval = setInterval(() => {
+        if (playbackSeconds < clipDuration) {
+          playbackSeconds++;
+          updateProgressBar();
+          updateSubtitles();
+        } else {
+          // Video finished
+          pauseVideo();
+          playbackSeconds = 0;
+          updateProgressBar();
+          
+          // Check autoplay
+          if (autoplaySwitch.checked) {
+            toastStatus.textContent = 'วิดีโอปัจจุบันจบแล้ว กำลังเปลี่ยนไปเล่นคลิปถัดไปอัตโนมัติ';
+            setTimeout(() => {
+              const nextIndex = (currentClipIndex + 1) % playlistData.length;
+              selectVideo(nextIndex);
+            }, 1500);
+          } else {
+            toastStatus.textContent = 'วิดีโอจบการเล่นแล้ว';
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseVideo() {
+      isPlaying = false;
+      playPauseBtn.innerHTML = '▶️';
+      playPauseBtn.setAttribute('aria-label', 'เล่นวิดีโอ');
+      playSymbol.style.display = 'block';
+      if (playTimerInterval) {
+        clearInterval(playTimerInterval);
+        playTimerInterval = null;
+      }
+      toastStatus.textContent = 'หยุดวิดีโอชั่วคราว';
+    }
+
+    // Subtitle logic
+    function updateSubtitles() {
+      if (!captionsEnabled) {
+        captionsOverlay.style.opacity = 0;
+        return;
+      }
+      captionsOverlay.style.opacity = 1;
+
+      const activeClip = playlistData[currentClipIndex];
+      const subs = activeClip.subtitles;
+      
+      let currentText = "คำบรรยายเสียงภาษาไทย";
+      for (let i = 0; i < subs.length; i++) {
+        if (playbackSeconds >= subs[i].time) {
+          currentText = subs[i].text;
+        }
+      }
+      
+      captionsText.textContent = currentText;
+    }
+
+    // Progress Bar Fill
+    function updateProgressBar() {
+      const percentage = (playbackSeconds / clipDuration) * 100;
+      progressBarFill.style.width = `${percentage}%`;
+      progressBarContainer.setAttribute('aria-valuenow', Math.round(percentage));
+      
+      // Update Timer Text
+      const minutes = Math.floor(playbackSeconds / 60);
+      const seconds = playbackSeconds % 60;
+      playbackTimerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')} / 0:15`;
+    }
+
+    // Event Bindings
+    playPauseBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        pauseVideo();
+      } else {
+        playVideo();
+      }
+    });
+
+    toggleSubtitlesBtn.addEventListener('click', () => {
+      captionsEnabled = !captionsEnabled;
+      toggleSubtitlesBtn.setAttribute('aria-pressed', captionsEnabled ? 'true' : 'false');
+      
+      if (captionsEnabled) {
+        toggleSubtitlesBtn.classList.remove('active');
+        toggleSubtitlesBtn.style.textDecoration = 'none';
+        captionsOverlay.style.display = 'block';
+        toastStatus.textContent = 'เปิดระบบคำบรรยายภาษาไทยแล้ว';
+        updateSubtitles();
+      } else {
+        toggleSubtitlesBtn.classList.add('active'); // show difference style
+        captionsOverlay.style.display = 'none';
+        toastStatus.textContent = 'ปิดระบบคำบรรยายภาษาไทยแล้ว';
+      }
+    });
+
+    toggleMuteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      toggleMuteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+      if (isMuted) {
+        toggleMuteBtn.innerHTML = '🔇';
+        toggleMuteBtn.setAttribute('aria-label', 'เปิดเสียง');
+        toastStatus.textContent = 'ปิดเสียงวิดีโอแล้ว';
+      } else {
+        toggleMuteBtn.innerHTML = '🔊';
+        toggleMuteBtn.setAttribute('aria-label', 'ปิดเสียง');
+        toastStatus.textContent = 'เปิดเสียงวิดีโอแล้ว';
+      }
+    });
+
+    // Keyboard support on progress bar (WCAG 2.1.1 slider key handler)
+    progressBarContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        playbackSeconds = Math.min(playbackSeconds + 1, clipDuration);
+        updateProgressBar();
+        updateSubtitles();
+      } else if (e.key === 'ArrowLeft') {
+        playbackSeconds = Math.max(playbackSeconds - 1, 0);
+        updateProgressBar();
+        updateSubtitles();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        playPauseBtn.click();
+      }
+    });
+
+    // Initial load
+    renderPlaylist();
+    selectVideo(0);
+    pauseVideo(); // Start paused
+  </script>
+</body>
+</html>

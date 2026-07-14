@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เปิดบริการรถไฟฟ้าสายใหม่สีเงิน เชื่อมโยงกรุงเทพฯ สู่ปริมณฑล — ไทยนิวส์ 24</title>
+  <meta name="description" content="ข่าวเด่นวันนี้: กรุงเทพมหานครร่วมมือ รฟม. เปิดบริการระบบขนส่งมวลชนทางรางสายสีเงินเป็นทางการ ยกระดับชีวิตการเดินทางเป็นมิตรสิ่งแวดล้อม">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">ข้ามไปเนื้อหาหลัก (Skip to main content)</a>
+
+  <!-- Accessibility Control Bar -->
+  <div class="acc-control-bar" aria-label="เครื่องมือช่วยเหลือการเข้าถึง">
+    <div class="container acc-control-inner">
+      <div class="acc-group">
+        <span>ปรับระดับขนาดอักษร:</span>
+        <button id="font-size-normal" class="acc-btn" aria-label="ขนาดอักษรปกติ" aria-pressed="true">ก</button>
+        <button id="font-size-medium" class="acc-btn" aria-label="ขนาดอักษรปานกลาง (ใหญ่ขึ้น 10%)" aria-pressed="false">ก+</button>
+        <button id="font-size-large" class="acc-btn" aria-label="ขนาดอักษรขนาดใหญ่ (ใหญ่ขึ้น 20%)" aria-pressed="false">ก++</button>
+      </div>
+      <div class="acc-group">
+        <button id="theme-toggle" class="acc-btn btn-accessible" aria-label="สลับเป็นโหมดคอนทราสต์สูง/สีมืด" aria-pressed="false">
+          🌙 โหมดคอนทราสต์สูง (มืด)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <header class="header-main">
+    <div class="container">
+      <div class="header-top">
+        <div class="logo-area">
+          <img src="images/logo.png" alt="โลโก้ไทยนิวส์ 24" class="logo-img">
+          <a href="index.html" class="logo-title" aria-label="ไทยนิวส์ 24 หน้าแรก">ไทยนิวส์ 24</a>
+        </div>
+        <div class="date-area">
+          <span id="current-date-display" aria-live="polite">กำลังโหลดวันที่...</span>
+        </div>
+        <div class="search-area">
+          <form action="search.html" method="GET" class="search-form-header" role="search" aria-label="ค้นหาภายในเว็บไซต์">
+            <label for="search-input-top" class="sr-only">ค้นหาข่าว</label>
+            <input type="search" id="search-input-top" name="q" class="search-input-header" placeholder="ค้นหาข่าว..." required autocomplete="off">
+            <button type="submit" class="btn-primary btn-accessible" style="min-height:40px; padding: 0 15px;">ค้นหา</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="nav-main" aria-label="เมนูหลักหมวดหมู่ข่าว">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></li>
+          <li class="nav-item"><a href="category.html?cat=politics" class="nav-link">การเมือง</a></li>
+          <li class="nav-item"><a href="category.html?cat=economy" class="nav-link">เศรษฐกิจ</a></li>
+          <li class="nav-item"><a href="category.html?cat=society" class="nav-link">สังคม</a></li>
+          <li class="nav-item"><a href="category.html?cat=sports" class="nav-link">กีฬา</a></li>
+          <li class="nav-item"><a href="category.html?cat=entertainment" class="nav-link">บันเทิง</a></li>
+          <li class="nav-item"><a href="category.html?cat=international" class="nav-link">ต่างประเทศ</a></li>
+          <li class="nav-item"><a href="video.html" class="nav-link">วิดีโอข่าว</a></li>
+          <li class="nav-item"><a href="search.html" class="nav-link">ค้นหาย้อนหลัง</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Body -->
+  <main id="main-content" class="container main-wrapper" tabindex="-1">
+    
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="เส้นทางตำแหน่งหน้าเว็บ (Breadcrumbs)">
+      <ol style="display: inline-flex; list-style: none; padding: 0; margin: 0;">
+        <li style="display: inline;"><a href="index.html">หน้าแรก</a></li>
+        <li style="display: inline;"><span aria-hidden="true">&gt;</span></li>
+        <li style="display: inline;"><a href="category.html?cat=economy">เศรษฐกิจ</a></li>
+        <li style="display: inline;"><span aria-hidden="true">&gt;</span></li>
+        <li style="display: inline;" aria-current="page">อ่านข่าวบทความ</li>
+      </ol>
+    </nav>
+
+    <!-- Global Toast Alert region for action feedback (WCAG 4.1.3 Polite Status Message) -->
+    <div id="toast-status" role="status" aria-live="polite" class="sr-only"></div>
+
+    <div class="grid grid-main-sidebar">
+      
+      <!-- Left Column (Article Core) -->
+      <article class="content-left" aria-labelledby="article-title-main">
+        
+        <!-- Header Info -->
+        <header class="article-header">
+          <span class="article-category">หมวดข่าว: เศรษฐกิจ</span>
+          <h1 id="article-title-main" class="article-h1">เปิดบริการรถไฟฟ้าสายใหม่สีเงิน เชื่อมโยงกรุงเทพฯ สู่ปริมณฑลอย่างไร้รอยต่อ เริ่มพรุ่งนี้เป็นต้นไป</h1>
+          <h2 class="article-h2">กรุงเทพมหานครร่วมมือ รฟม. เปิดตัวเส้นทางระบบรางสายใหม่ บรรเทารถติดสะสม และส่งเสริมพลังงานสะอาด คาดผู้โดยสารทะลุ 1.5 แสนคนต่อวัน</h2>
+          
+          <!-- Author Info & Times -->
+          <div class="author-box">
+            <!-- Author Avatar (Vector icon) -->
+            <svg class="author-avatar" viewBox="0 0 44 44" aria-hidden="true" style="background:#e2e8f0;">
+              <circle cx="22" cy="18" r="8" fill="#475569"/>
+              <path d="M10 38C10 30 15 26 22 26C29 26 34 30 34 38" fill="#475569"/>
+            </svg>
+            <div class="author-info">
+              <div>เขียนโดย: <span class="author-name">สมชาย รักข่าว</span> (ผู้สื่อข่าวอาวุโส)</div>
+              <div>
+                เผยแพร่เมื่อ: <time datetime="2026-07-14T12:43:51+07:00">14 กรกฎาคม 2569 เวลา 12:43 น.</time> | 
+                แก้ไขล่าสุด: <time datetime="2026-07-14T13:15:00+07:00">14 กรกฎาคม 2569 เวลา 13:15 น.</time>
+              </div>
+              <div style="font-weight: 500; color: var(--brand-color);">⏱️ เวลาอ่านโดยประมาณ: 5 นาที</div>
+            </div>
+          </div>
+
+          <!-- Share buttons (WCAG 2.5.8 Touch Target minimum 24px/44px) -->
+          <div class="article-actions">
+            <span>แชร์ข่าวนี้ไปยัง:</span>
+            <button type="button" class="share-btn btn-accessible" onclick="shareAlert('Facebook')" aria-label="แชร์ไปยังเฟซบุ๊ก">👥 Facebook</button>
+            <button type="button" class="share-btn btn-accessible" onclick="shareAlert('X')" aria-label="แชร์ไปยังเอ็กซ์ (ทวิตเตอร์)">🐦 X (Twitter)</button>
+            <button type="button" class="share-btn btn-accessible" onclick="shareAlert('Line')" aria-label="แชร์ไปยังไลน์">💬 Line</button>
+            <button type="button" id="copy-link-btn" class="share-btn btn-accessible" onclick="copyLink()" aria-label="คัดลอกลิงก์ของบทความนี้">🔗 คัดลอกลิงก์</button>
+          </div>
+        </header>
+
+        <!-- Article Content -->
+        <section class="article-content">
+          <p>
+            กรุงเทพมหานคร ร่วมกับ การรถไฟฟ้าขนส่งมวลชนแห่งประเทศไทย (รฟม.) ประกาศความพร้อม 100% ในการเปิดให้บริการรถไฟฟ้าสายสีเงินอย่างเป็นทางการในวันพรุ่งนี้ โดยการเปิดให้บริการครั้งนี้จะเปิดให้ประชาชนสามารถทดลองใช้บริการฟรีเป็นระยะเวลา 1 เดือนเต็ม เพื่อศึกษาทัศนคติและความพร้อมในการเชื่อมต่อรถขนส่งสาธารณะอื่นๆ
+          </p>
+
+          <div class="article-media-box">
+            <img src="images/bangkok_train.png" alt="รถไฟฟ้ารุ่นใหม่สีเงินกำลังแล่นออกจากชานชาลาสถานีกลางบางซื่อ" style="width:100%; height:auto;">
+            <div class="media-caption">
+              ภาพรถไฟฟ้าสายสีเงินชุดแรกที่นำมาเปิดให้บริการอย่างเป็นทางการเพื่อช่วยเหลือลดระยะเวลาเดินทางของประชาชน <span class="photographer-credit">(ถ่ายภาพโดย: พีรพล สื่อสารมวลชน)</span>
+            </div>
+          </div>
+
+          <h3>ยกระดับโครงสร้างราง ลดปัญหารถติดและสิ่งแวดล้อม</h3>
+          <p>
+            สำหรับเส้นทางของรถไฟฟ้าสายสีเงินจะผ่านพื้นที่ที่ปริมาณจราจรสะสมสูง มีจุดจอดให้บริการทั้งหมด 15 สถานี ครอบคลุมเขตกรุงเทพชั้นนอกและย่านนิคมอุตสาหกรรมในปริมณฑล คาดว่าจะสามารถขนส่งผู้โดยสารเดินทางข้ามเขตได้สะดวกและลดระยะเวลาเดินทางลงถึง 40 นาทีเมื่อเทียบกับการสัญจรทางถนนปกติ
+          </p>
+
+          <!-- Quote Block (WCAG 1.3.1 Structure) -->
+          <blockquote class="quote-box">
+            “การเปิดบริการรถไฟฟ้าสายสีเงินครั้งนี้ ถือเป็นก้าวสำคัญของแผนแม่บทระบบขนส่งมวลชนทางรางในกรุงเทพฯ และปริมณฑล ซึ่งจะเข้ามาเพิ่มทางเลือกที่สะดวก สะอาด และราคาเข้าถึงได้แก่ทุกคน”
+            <span class="quote-author">— ชัชชาติ สิทธิพันธุ์ (ผู้ว่าราชการกรุงเทพมหานคร)</span>
+          </blockquote>
+
+          <h3>เปรียบเทียบข้อมูลสำคัญของระบบรถไฟฟ้า</h3>
+          <p>
+            เพื่อให้ผู้ใช้บริการเข้าใจระบบรถไฟฟ้าสายใหม่ดีขึ้น เราได้สรุปข้อมูลสถิติที่สำคัญไว้ในภาพอินโฟกราฟิกด้านล่างนี้ โดยท่านสามารถเปิดเผยตารางข้อมูลรายละเอียดเพื่อการวิเคราะห์ทางหน้าจอคอมพิวเตอร์และเครื่องอ่านหน้าจอได้ตามปกติ
+          </p>
+
+          <!-- Infographic Section (WCAG 1.1.1 & 1.3.1 Alternative representation) -->
+          <div class="infographic-wrapper">
+            <!-- Mock Infographic Image (Using high-fidelity SVG graphics to avoid generic image placeholders) -->
+            <svg viewBox="0 0 800 350" style="width:100%; height:auto; background:var(--bg-secondary); border: 2px solid var(--border-color); border-radius:8px;" role="img" aria-label="ภาพอินโฟกราฟิกแสดงสถิติเปรียบเทียบราคาระยะทางและผู้โดยสารระหว่างสายสีเงินและสายสีน้ำเงินปัจจุบัน">
+              <rect width="100%" height="100%" fill="var(--bg-secondary)"/>
+              <text x="50%" y="12%" fill="var(--text-primary)" font-size="22" font-weight="bold" text-anchor="middle" font-family="Prompt">อินโฟกราฟิก: สถิติสายสีเงิน VS สายสีน้ำเงิน</text>
+              
+              <!-- Draw bars representation -->
+              <rect x="150" y="100" width="200" height="150" fill="var(--brand-color)" rx="4"/>
+              <rect x="450" y="120" width="200" height="130" fill="var(--accent-color)" rx="4"/>
+              
+              <text x="250" y="150" fill="#ffffff" font-size="20" font-weight="bold" text-anchor="middle" font-family="Prompt">สายสีเงิน</text>
+              <text x="250" y="180" fill="#ffffff" font-size="16" text-anchor="middle" font-family="Prompt">ระยะทาง 35 กม.</text>
+              <text x="250" y="210" fill="#ffffff" font-size="16" text-anchor="middle" font-family="Prompt">ค่าบริการ 15-45 บ.</text>
+              
+              <text x="550" y="150" fill="#ffffff" font-size="20" font-weight="bold" text-anchor="middle" font-family="Prompt">สายสีน้ำเงิน</text>
+              <text x="550" y="180" fill="#ffffff" font-size="16" text-anchor="middle" font-family="Prompt">ระยะทาง 48 กม.</text>
+              <text x="550" y="210" fill="#ffffff" font-size="16" text-anchor="middle" font-family="Prompt">ค่าบริการ 17-43 บ.</text>
+              
+              <text x="50%" y="90%" fill="var(--text-secondary)" font-size="13" text-anchor="middle" font-family="Prompt">*หมายเหตุ: ข้อมูลอัปเดต ณ กรกฎาคม 2569</text>
+            </svg>
+
+            <!-- Disclosure controls for raw data table (WCAG 1.1.1/1.3.1) -->
+            <div style="margin-top: 15px;">
+              <button type="button" id="disclosure-infographic-btn" class="disclosure-btn btn-accessible" aria-expanded="false" aria-controls="infographic-data" data-toggle="disclosure">
+                📂 แสดงตารางข้อมูลดิบสำหรับภาพอินโฟกราฟิกนี้
+              </button>
+              
+              <div id="infographic-data" class="infographic-fallback-table sr-only" tabindex="-1">
+                <h4>ตารางข้อมูล: สถิติเปรียบเทียบรถไฟฟ้าสายสีเงินและสายสีน้ำเงิน</h4>
+                <p>ตารางข้อมูลนี้จัดทำขึ้นสำหรับผู้ใช้เครื่องอ่านหน้าจอหรือผู้ที่ไม่สะดวกดูข้อมูลกราฟิกด้านบน</p>
+                <table class="infographic-table">
+                  <caption>ข้อมูลเปรียบเทียบโครงข่ายและการบริการระบบขนส่งมวลชนทางราง</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">หัวข้อการเปรียบเทียบ</th>
+                      <th scope="col">รถไฟฟ้าสายสีเงิน (สายใหม่)</th>
+                      <th scope="col">รถไฟฟ้าสายสีน้ำเงิน (ปัจจุบัน)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">จำนวนสถานีบริการ</th>
+                      <td>15 สถานี</td>
+                      <td>38 สถานี</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">ระยะทางให้บริการ</th>
+                      <td>35 กิโลเมตร</td>
+                      <td>48 กิโลเมตร</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">ช่วงอัตราค่าบริการเริ่มต้น</th>
+                      <td>15 ถึง 45 บาท</td>
+                      <td>17 ถึง 43 บาท</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">จำนวนผู้โดยสารเฉลี่ยคาดการณ์ต่อวัน</th>
+                      <td>150,000 คนต่อวัน</td>
+                      <td>350,000 คนต่อวัน</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="tags-box">
+            <span>แท็กบทความ:</span>
+            <a href="category.html?cat=economy" class="tag-link">รถไฟฟ้าสายสีเงิน</a>
+            <a href="category.html?cat=economy" class="tag-link">ขนส่งมวลชน</a>
+            <a href="category.html?cat=economy" class="tag-link">ลดปัญหาจราจร</a>
+            <a href="category.html?cat=economy" class="tag-link">กรุงเทพและปริมณฑล</a>
+          </div>
+        </section>
+
+        <!-- Related News Section -->
+        <section class="related-news-box" aria-labelledby="related-news-heading">
+          <h3 id="related-news-heading" class="related-news-title">📰 ข่าวสารที่เกี่ยวข้อง</h3>
+          <div class="grid grid-3">
+            
+            <!-- Related 1 -->
+            <div class="card">
+              <div class="card-body">
+                <span class="card-meta-tag" style="font-size:0.75rem;">เศรษฐกิจ</span>
+                <h4 style="font-size: 1.05rem; margin-top: 10px;">
+                  <a href="article.html?id=12">นักท่องเที่ยวแห่เดินทาง ดัชนีขนส่งระบบรางเติบโตสูงสุดในทศวรรษ</a>
+                </h4>
+                <div class="card-meta" style="padding-top: 8px;">
+                  <time datetime="2026-07-13">เมื่อวานนี้</time>
+                </div>
+              </div>
+            </div>
+
+            <!-- Related 2 -->
+            <div class="card">
+              <div class="card-body">
+                <span class="card-meta-tag" style="font-size:0.75rem;">เศรษฐกิจ</span>
+                <h4 style="font-size: 1.05rem; margin-top: 10px;">
+                  <a href="article.html?id=13">คมนาคมเคาะเวนคืนที่ดิน 100 ไร่ขยายทางลงรถไฟฟ้าสีเงินเฟสสอง</a>
+                </h4>
+                <div class="card-meta" style="padding-top: 8px;">
+                  <time datetime="2026-07-12">2 วันที่แล้ว</time>
+                </div>
+              </div>
+            </div>
+
+            <!-- Related 3 -->
+            <div class="card">
+              <div class="card-body">
+                <span class="card-meta-tag" style="font-size:0.75rem;">นโยบายการเงิน</span>
+                <h4 style="font-size: 1.05rem; margin-top: 10px;">
+                  <a href="article.html?id=2">ประเมินผลลัพธ์เศรษฐกิจ คุ้มค่าไหมกับงบลงทุนรางรถไฟฟ้าสามแสนล้าน</a>
+                </h4>
+                <div class="card-meta" style="padding-top: 8px;">
+                  <time datetime="2026-07-11">3 วันที่แล้ว</time>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Comments Section (WCAG 3.3.1, 3.3.2, 3.3.3 Input assistance) -->
+        <section class="comments-section" aria-labelledby="comments-heading">
+          <h3 id="comments-heading" class="comments-title">💬 ความคิดเห็นของผู้อ่าน</h3>
+          
+          <!-- Comment List -->
+          <div id="comments-container" class="comments-list">
+            
+            <!-- Comment 1 -->
+            <div class="comment-item" id="comment-id-1">
+              <div class="comment-header">
+                <span class="comment-user">คุณรักเดินทาง</span>
+                <time datetime="2026-07-14T13:00:00">1 ชั่วโมงที่แล้ว</time>
+              </div>
+              <p class="comment-text">ดีมากเลยครับ รอคอยรถไฟฟ้าสายสีเงินมานานมากแล้ว ย่านสมุทรปราการเดินทางเข้าเมืองจะได้ไม่ลำบากเสียที รถติดมากจริงๆ</p>
+              <div class="comment-actions">
+                <button type="button" class="comment-act-btn btn-accessible" onclick="replyToComment('คุณรักเดินทาง', 'comment-id-1')" aria-label="ตอบกลับความคิดเห็นของคุณรักเดินทาง">ตอบกลับ</button>
+                <button type="button" class="comment-act-btn report btn-accessible" onclick="confirmReport('comment-id-1')" aria-label="รายงานความคิดเห็นของคุณรักเดินทางว่าไม่เหมาะสม">รายงานไม่เหมาะสม</button>
+              </div>
+            </div>
+
+            <!-- Comment 1.1 Reply -->
+            <div class="comment-item reply" id="comment-id-1-reply-1">
+              <div class="comment-header">
+                <span class="comment-user">วัยรุ่นบางพลี</span>
+                <time datetime="2026-07-14T13:10:00">50 นาทีที่แล้ว</time>
+              </div>
+              <p class="comment-text">เห็นด้วยครับพี่ คลองด่านสำโรงรถติดสาหัส มีรถไฟฟ้าขี่ลอยฟ้าประหยัดพลังงานขึ้นเยอะ</p>
+              <div class="comment-actions">
+                <button type="button" class="comment-act-btn btn-accessible" onclick="replyToComment('วัยรุ่นบางพลี', 'comment-id-1-reply-1')" aria-label="ตอบกลับความคิดเห็นของวัยรุ่นบางพลี">ตอบกลับ</button>
+                <button type="button" class="comment-act-btn report btn-accessible" onclick="confirmReport('comment-id-1-reply-1')" aria-label="รายงานความคิดเห็นของวัยรุ่นบางพลีว่าไม่เหมาะสม">รายงานไม่เหมาะสม</button>
+              </div>
+            </div>
+
+            <!-- Comment 2 -->
+            <div class="comment-item" id="comment-id-2">
+              <div class="comment-header">
+                <span class="comment-user">นักคิดนักวิจารณ์</span>
+                <time datetime="2026-07-14T13:05:00">45 นาทีที่แล้ว</time>
+              </div>
+              <p class="comment-text">ราคา 15-45 บาทถือว่าสมเหตุสมผลอยู่ครับ แต่หลังโปรโมชันนั่งฟรี 1 เดือน หวังว่าจะไม่มีการบวกราคาเชื่อมต่อรถไฟสายอื่นซ้ำซ้อนนะครับ รัฐบาลต้องดูแล</p>
+              <div class="comment-actions">
+                <button type="button" class="comment-act-btn btn-accessible" onclick="replyToComment('นักคิดนักวิจารณ์', 'comment-id-2')" aria-label="ตอบกลับความคิดเห็นของนักคิดนักวิจารณ์">ตอบกลับ</button>
+                <button type="button" class="comment-act-btn report btn-accessible" onclick="confirmReport('comment-id-2')" aria-label="รายงานความคิดเห็นของนักคิดนักวิจารณ์ว่าไม่เหมาะสม">รายงานไม่เหมาะสม</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Add Comment Form -->
+          <h4 id="add-comment-heading" style="margin-bottom: 1rem;">แสดงความคิดเห็นของคุณ</h4>
+          
+          <div id="replying-indicator" style="display: none; background: var(--bg-tertiary); padding: 8px 12px; border-radius: 4px; margin-bottom: 1rem; justify-content: space-between; align-items: center;">
+            <span id="reply-text-display">กำลังตอบกลับ คุณรักเดินทาง</span>
+            <button type="button" class="btn-accessible" onclick="cancelReply()" style="padding: 2px 8px; font-size: 0.8rem; border: 1px solid var(--border-color); background:#fff;">ยกเลิกตอบกลับ</button>
+          </div>
+
+          <form id="comment-form" novalidate aria-labelledby="add-comment-heading">
+            <div class="form-group">
+              <label for="comment-name" class="form-label">ชื่อผู้เขียน: <span style="color:var(--error-color);" aria-hidden="true">*</span></label>
+              <input type="text" id="comment-name" name="name" class="form-control" placeholder="กรอกชื่อของคุณ" required autocomplete="name">
+              <span id="comment-name-error" class="form-feedback-error sr-only" role="alert">กรุณากรอกชื่อผู้แสดงความคิดเห็น (ชื่อต้องมีความยาวอย่างน้อย 2 ตัวอักษร)</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="comment-message" class="form-label">ข้อความความคิดเห็น: <span style="color:var(--error-color);" aria-hidden="true">*</span></label>
+              <textarea id="comment-message" name="message" rows="4" class="form-control" placeholder="พิมพ์แสดงความรู้สึกหรือความคิดเห็นเกี่ยวกับบทความข่าวนี้" required></textarea>
+              <span id="comment-message-error" class="form-feedback-error sr-only" role="alert">กรุณากรอกข้อความความคิดเห็นของคุณ</span>
+            </div>
+
+            <button type="submit" class="btn-primary btn-accessible">ส่งความคิดเห็น</button>
+          </form>
+        </section>
+
+      </article>
+
+      <!-- Right Column (Sidebar) -->
+      <aside class="sidebar" aria-label="ข้อมูลประกอบและสภาพอากาศ">
+        <!-- Weather Widget -->
+        <section class="widget weather-widget" aria-label="รายงานสภาพอากาศ">
+          <h3 class="widget-title" style="text-align: left;">☀️ พยากรณ์อากาศวันนี้</h3>
+          <div style="font-weight: 600; font-size: 1.1rem;">กรุงเทพมหานครและปริมณฑล</div>
+          <div class="weather-temp">32°C</div>
+          <div style="font-weight: 500;">มีเมฆบางส่วน (ท้องฟ้าโปร่ง)</div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px;">
+            ความชื้นสัมพัทธ์: 65% | ความเร็วลม: 12 กม./ชม.
+          </div>
+        </section>
+        
+        <!-- Quick stats -->
+        <section class="widget" aria-label="สถิติความปลอดภัยระบบราง">
+          <h3 class="widget-title">🔒 ดัชนีความน่าเชื่อถือระบบราง</h3>
+          <p style="font-size: 0.95rem; line-height: 1.5;">
+            กระทรวงคมนาคมเผยอัตราการเดินรถสายสีเงินตรงเวลาเฉลี่ยอยู่ที่ <strong>99.4%</strong> อัตราความเสียหายสะสมต่ำกว่าเป้าหมายที่ตั้งไว้สากล 1.2%
+          </p>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Confirm Report Overlay (Modal dialog - WCAG 2.1.2 No Keyboard Trap, 3.3.4 Confirmation) -->
+  <div id="report-dialog" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+    <div style="background: var(--bg-primary); border: 2px solid var(--border-color); border-radius: 8px; width: 90%; max-width: 450px; padding: 2rem; box-shadow: var(--card-shadow);" tabindex="0" id="dialog-content">
+      <h4 id="dialog-title" style="font-size: 1.3rem; margin-bottom: 10px;">⚠️ ยืนยันการส่งรายงานความคิดเห็นไม่เหมาะสม</h4>
+      <p id="dialog-desc" style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+        คุณต้องการแจ้งรายงานข้อคิดเห็นนี้ต่อผู้ดูแลระบบใช่หรือไม่? เมื่อยืนยันระบบจะส่งข้อความให้ทีมงานตรวจสอบความสอดคล้องตามมาตรฐานสังคม
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn-accessible" onclick="closeReportDialog()" style="border:1px solid var(--border-color); background: var(--bg-secondary);">ยกเลิก</button>
+        <button type="button" class="btn-primary btn-accessible" onclick="submitReport()">ส่งรายงาน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer-main">
+    <div class="container footer-inner">
+      <div>
+        <p style="font-weight: bold; margin-bottom: 5px;">สำนักข่าว ไทยนิวส์ 24</p>
+        <p style="font-size: 0.85rem; margin: 0;">© 2026 ไทยนิวส์ 24. สงวนลิขสิทธิ์ทั้งหมดตามกฎหมายการคุ้มครองสิทธิ์</p>
+      </div>
+      <div>
+        <ul class="footer-links" aria-label="ลิงก์ข้อมูลและนโยบายของเว็บไซต์">
+          <li><a href="index.html" class="footer-link">หน้าแรก</a></li>
+          <li><a href="search.html" class="footer-link">ค้นหาข่าวย้อนหลัง</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าตัวอย่างแผนผังเว็บไซต์')">แผนผังเว็บไซต์</a></li>
+          <li><a href="#" class="footer-link" onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย (Accessibility)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Share announcement logic
+    function shareAlert(platform) {
+      const toast = document.getElementById('toast-status');
+      toast.textContent = `แชร์ลิงก์ข่าวบทความไปยังหน้าต่าง ${platform} เรียบร้อยแล้ว`;
+      
+      // Flash message in status
+      setTimeout(() => {
+        toast.textContent = '';
+      }, 5000);
+    }
+
+    // Link Copying with Live region status
+    function copyLink() {
+      const currentUrl = window.location.href;
+      navigator.clipboard.writeText(currentUrl).then(() => {
+        const toast = document.getElementById('toast-status');
+        toast.textContent = 'คัดลอกลิงก์ของบทความข่าวไปยังคลิปบอร์ดสำเร็จแล้ว';
+        
+        const btn = document.getElementById('copy-link-btn');
+        btn.textContent = '✔️ คัดลอกแล้ว';
+        setTimeout(() => {
+          btn.textContent = '🔗 คัดลอกลิงก์';
+          toast.textContent = '';
+        }, 3000);
+      });
+    }
+
+    // Reply nesting logic
+    let replyingCommentId = null;
+
+    function replyToComment(username, commentId) {
+      replyingCommentId = commentId;
+      const indicator = document.getElementById('replying-indicator');
+      const text = document.getElementById('reply-text-display');
+      text.textContent = `กำลังเขียนข้อความตอบกลับ "${username}"`;
+      indicator.style.display = 'flex';
+      
+      // Shift focus to message textarea
+      document.getElementById('comment-message').focus();
+    }
+
+    function cancelReply() {
+      replyingCommentId = null;
+      document.getElementById('replying-indicator').style.display = 'none';
+    }
+
+    // Report reporting modal logic (WCAG 2.1.2 / 3.3.4)
+    let reportingId = null;
+    let lastActiveElement = null;
+
+    function confirmReport(commentId) {
+      reportingId = commentId;
+      lastActiveElement = document.activeElement; // Remember focus
+      
+      const dialog = document.getElementById('report-dialog');
+      dialog.style.display = 'flex';
+      
+      // Focus modal content
+      document.getElementById('dialog-content').focus();
+    }
+
+    function closeReportDialog() {
+      document.getElementById('report-dialog').style.display = 'none';
+      reportingId = null;
+      if (lastActiveElement) {
+        lastActiveElement.focus(); // Restore focus
+      }
+    }
+
+    function submitReport() {
+      document.getElementById('report-dialog').style.display = 'none';
+      const toast = document.getElementById('toast-status');
+      toast.textContent = `คุณได้ส่งรายงานแจ้งเบาะแสความคิดเห็นรหัส ${reportingId} ไม่เหมาะสมต่อผู้ดูแลระบบเรียบร้อยแล้ว`;
+      reportingId = null;
+      
+      if (lastActiveElement) {
+        lastActiveElement.focus();
+      }
+
+      setTimeout(() => {
+        toast.textContent = '';
+      }, 5000);
+    }
+
+    // Prevent keyboard escape trap in dialog
+    document.getElementById('report-dialog').addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeReportDialog();
+      }
+    });
+
+    // Form Submission & Input Assistance Validation (WCAG 3.3.1, 3.3.2, 3.3.3)
+    const form = document.getElementById('comment-form');
+    const inputName = document.getElementById('comment-name');
+    const inputMessage = document.getElementById('comment-message');
+    const errorName = document.getElementById('comment-name-error');
+    const errorMessage = document.getElementById('comment-message-error');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let isNameValid = true;
+      let isMessageValid = true;
+
+      // Validate name
+      if (inputName.value.trim().length < 2) {
+        isNameValid = false;
+        inputName.setAttribute('aria-invalid', 'true');
+        inputName.setAttribute('aria-describedby', 'comment-name-error');
+        errorName.classList.remove('sr-only'); // Make error visible
+      } else {
+        inputName.removeAttribute('aria-invalid');
+        inputName.removeAttribute('aria-describedby');
+        errorName.classList.add('sr-only');
+      }
+
+      // Validate message
+      if (inputMessage.value.trim() === '') {
+        isMessageValid = false;
+        inputMessage.setAttribute('aria-invalid', 'true');
+        inputMessage.setAttribute('aria-describedby', 'comment-message-error');
+        errorMessage.classList.remove('sr-only');
+      } else {
+        inputMessage.removeAttribute('aria-invalid');
+        inputMessage.removeAttribute('aria-describedby');
+        errorMessage.classList.add('sr-only');
+      }
+
+      // Focus management on failure (Focus the first field that is invalid)
+      if (!isNameValid) {
+        inputName.focus();
+        return;
+      }
+      if (!isMessageValid) {
+        inputMessage.focus();
+        return;
+      }
+
+      // Success processing
+      const commentsContainer = document.getElementById('comments-container');
+      const newCommentDiv = document.createElement('div');
+      newCommentDiv.className = replyingCommentId ? 'comment-item reply' : 'comment-item';
+      
+      const uniqueId = `comment-custom-${Date.now()}`;
+      newCommentDiv.id = uniqueId;
+
+      const now = new Date();
+      const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} น.`;
+
+      newCommentDiv.innerHTML = `
+        <div class="comment-header">
+          <span class="comment-user">${escapeHtml(inputName.value.trim())} ${replyingCommentId ? '(ตอบกลับ)' : ''}</span>
+          <time datetime="${now.toISOString()}">เมื่อสักครู่ (${timeStr})</time>
+        </div>
+        <p class="comment-text">${escapeHtml(inputMessage.value.trim())}</p>
+        <div class="comment-actions">
+          <button type="button" class="comment-act-btn btn-accessible" onclick="replyToComment('${escapeHtml(inputName.value.trim())}', '${uniqueId}')" aria-label="ตอบกลับความคิดเห็นของ ${escapeHtml(inputName.value.trim())}">ตอบกลับ</button>
+          <button type="button" class="comment-act-btn report btn-accessible" onclick="confirmReport('${uniqueId}')" aria-label="รายงานความคิดเห็นของ ${escapeHtml(inputName.value.trim())} ว่าไม่เหมาะสม">รายงานไม่เหมาะสม</button>
+        </div>
+      `;
+
+      // Append to the list
+      commentsContainer.appendChild(newCommentDiv);
+
+      // Announce update to Screen Readers (WCAG 4.1.3 polite status update)
+      const toast = document.getElementById('toast-status');
+      toast.textContent = 'ส่งความคิดเห็นของคุณเรียบร้อยแล้ว ข้อความของคุณแสดงอยู่ท้ายขบวนหัวข้อความคิดเห็น';
+
+      // Clear values and settings
+      form.reset();
+      cancelReply();
+
+      setTimeout(() => {
+        toast.textContent = '';
+      }, 5000);
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
