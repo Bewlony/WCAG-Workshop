@@ -19,7 +19,7 @@
   --brand-color: #b20a0a; /* Dark Red, contrast 6.9:1 against white */
   --brand-hover: #800000;
   
-  --accent-color: #0d6efd; /* Blue for links, contrast 4.5:1 against white */
+  --accent-color: #0a58ca; /* Blue for links, contrast >5.5:1 against white */
   --accent-hover: #0a58ca;
   --focus-ring: #0056b3;
   --success-color: #198754;
@@ -680,7 +680,10 @@ button {
 }
 .form-control:focus {
   border-color: var(--brand-color);
-  outline: none;
+}
+.form-control:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 .form-control[aria-invalid="true"] {
   border-color: var(--error-color);

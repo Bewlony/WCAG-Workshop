@@ -20,7 +20,12 @@ function initTheme() {
   const themeToggleBtn = document.getElementById('theme-toggle');
   if (!themeToggleBtn) return;
 
-  const currentTheme = localStorage.getItem('theme') || 'light';
+  let currentTheme = 'light';
+  try {
+    currentTheme = localStorage.getItem('theme') || 'light';
+  } catch (e) {
+    console.warn('Storage access not allowed:', e);
+  }
   setTheme(currentTheme);
 
   themeToggleBtn.addEventListener('click', () => {
@@ -32,7 +37,11 @@ function initTheme() {
 function setTheme(theme) {
   const themeToggleBtn = document.getElementById('theme-toggle');
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
+  try {
+    localStorage.setItem('theme', theme);
+  } catch (e) {
+    console.warn('Storage access not allowed:', e);
+  }
 
   if (themeToggleBtn) {
     if (theme === 'dark') {
@@ -59,7 +68,12 @@ function initFontSize() {
 
   if (!sizeNormalBtn || !sizeMediumBtn || !sizeLargeBtn) return;
 
-  const savedScale = localStorage.getItem('fontScale') || 'normal';
+  let savedScale = 'normal';
+  try {
+    savedScale = localStorage.getItem('fontScale') || 'normal';
+  } catch (e) {
+    console.warn('Storage access not allowed:', e);
+  }
   setFontScale(savedScale);
 
   sizeNormalBtn.addEventListener('click', () => setFontScale('normal'));
@@ -88,7 +102,11 @@ function initFontSize() {
       sizeNormalBtn.classList.add('active');
       sizeNormalBtn.setAttribute('aria-pressed', 'true');
     }
-    localStorage.setItem('fontScale', scale);
+    try {
+      localStorage.setItem('fontScale', scale);
+    } catch (e) {
+      console.warn('Storage access not allowed:', e);
+    }
   }
 }
 
