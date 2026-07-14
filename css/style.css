@@ -613,6 +613,9 @@ button {
   margin-bottom: 2rem;
   box-shadow: var(--card-shadow);
 }
+.category-block .card {
+  height: auto;
+}
 .category-block-header {
   display: flex;
   justify-content: space-between;
