@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ค้นหาข่าวย้อนหลัง — ไทยนิวส์ 24</title>
-  <meta name="description" content="บริการสืบค้นข่าวสารย้อนหลังขั้นสูง ค้นหาข้อมูลตามคำสำคัญ หมวดหมู่ข่าว ช่วงเวลา และประเภทเนื้อหา">
+  <meta name="description"
+    content="บริการสืบค้นข่าวสารย้อนหลังขั้นสูง ค้นหาข้อมูลตามคำสำคัญ หมวดหมู่ข่าว ช่วงเวลา และประเภทเนื้อหา">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
+
 <body>
 
   <!-- Skip Link -->
@@ -19,11 +22,14 @@
       <div class="acc-group">
         <span>ปรับระดับขนาดอักษร:</span>
         <button id="font-size-normal" class="acc-btn" aria-label="ขนาดอักษรปกติ" aria-pressed="true">ก</button>
-        <button id="font-size-medium" class="acc-btn" aria-label="ขนาดอักษรปานกลาง (ใหญ่ขึ้น 10%)" aria-pressed="false">ก+</button>
-        <button id="font-size-large" class="acc-btn" aria-label="ขนาดอักษรขนาดใหญ่ (ใหญ่ขึ้น 20%)" aria-pressed="false">ก++</button>
+        <button id="font-size-medium" class="acc-btn" aria-label="ขนาดอักษรปานกลาง (ใหญ่ขึ้น 10%)"
+          aria-pressed="false">ก+</button>
+        <button id="font-size-large" class="acc-btn" aria-label="ขนาดอักษรขนาดใหญ่ (ใหญ่ขึ้น 20%)"
+          aria-pressed="false">ก++</button>
       </div>
       <div class="acc-group">
-        <button id="theme-toggle" class="acc-btn btn-accessible" aria-label="สลับเป็นโหมดคอนทราสต์สูง/สีมืด" aria-pressed="false">
+        <button id="theme-toggle" class="acc-btn btn-accessible" aria-label="สลับเป็นโหมดคอนทราสต์สูง/สีมืด"
+          aria-pressed="false">
           🌙 โหมดคอนทราสต์สูง (มืด)
         </button>
       </div>
@@ -42,10 +48,13 @@
           <span id="current-date-display" aria-live="polite">กำลังโหลดวันที่...</span>
         </div>
         <div class="search-area">
-          <form action="search.html" method="GET" class="search-form-header" role="search" aria-label="ค้นหาภายในเว็บไซต์">
+          <form action="search.html" method="GET" class="search-form-header" role="search"
+            aria-label="ค้นหาภายในเว็บไซต์">
             <label for="search-input-top" class="sr-only">ค้นหาข่าว</label>
-            <input type="search" id="search-input-top" name="q" class="search-input-header" placeholder="ค้นหาข่าว..." required autocomplete="off">
-            <button type="submit" class="btn-primary btn-accessible" style="min-height:40px; padding: 0 15px;">ค้นหา</button>
+            <input type="search" id="search-input-top" name="q" class="search-input-header" placeholder="ค้นหาข่าว..."
+              required autocomplete="off">
+            <button type="submit" class="btn-primary btn-accessible"
+              style="min-height:40px; padding: 0 15px;">ค้นหา</button>
           </form>
         </div>
       </div>
@@ -77,14 +86,15 @@
     <!-- Advanced Search Form Panel (WCAG 1.3.1 Form Fields, 3.3.2 Labels) -->
     <section class="search-form-advanced" aria-labelledby="form-heading">
       <h2 id="form-heading" class="sr-only">ฟอร์มสืบค้นข้อมูลอย่างละเอียด</h2>
-      
+
       <form id="advanced-search-form" aria-label="กรองข้อมูลเพื่อสืบค้น">
         <div class="search-form-grid">
-          
+
           <!-- Text search query -->
           <div class="form-group">
             <label for="search-query" class="form-label">คำค้นหาหลัก:</label>
-            <input type="search" id="search-query" name="q" class="form-control" placeholder="เช่น รถไฟฟ้า, ตลาดหุ้น, สหรัฐ..." required autocomplete="off">
+            <input type="search" id="search-query" name="q" class="form-control"
+              placeholder="เช่น รถไฟฟ้า, ตลาดหุ้น, สหรัฐ..." required autocomplete="off">
           </div>
 
           <!-- Grid for filter fields -->
@@ -101,34 +111,40 @@
                 <option value="international">ต่างประเทศ</option>
               </select>
             </div>
-            
+
             <div class="form-group">
-              <label for="date-start" class="form-label">จากวันที่: <span style="font-weight:normal; font-size:0.75rem;">(วว/ดด/ปปปป)</span></label>
+              <label for="date-start" class="form-label">จากวันที่: <span
+                  style="font-weight:normal; font-size:0.75rem;">(วว/ดด/ปปปป)</span></label>
               <!-- Standard input date supports calendar and manual keystrokes -->
               <input type="date" id="date-start" name="date_start" class="form-control" aria-describedby="date-hint">
             </div>
 
             <div class="form-group">
-              <label for="date-end" class="form-label">ถึงวันที่: <span style="font-weight:normal; font-size:0.75rem;">(วว/ดด/ปปปป)</span></label>
+              <label for="date-end" class="form-label">ถึงวันที่: <span
+                  style="font-weight:normal; font-size:0.75rem;">(วว/ดด/ปปปป)</span></label>
               <input type="date" id="date-end" name="date_end" class="form-control" aria-describedby="date-hint">
             </div>
           </div>
-          
-          <div id="date-hint" class="sr-only">สามารถระบุวันที่แบบคีย์บอร์ดโดยพิมพ์เป็น วัน เดือน ปี คริสต์ศักราช หรือเปิดปฏิทินขึ้นมาเลือก</div>
+
+          <div id="date-hint" class="sr-only">สามารถระบุวันที่แบบคีย์บอร์ดโดยพิมพ์เป็น วัน เดือน ปี คริสต์ศักราช
+            หรือเปิดปฏิทินขึ้นมาเลือก</div>
 
           <!-- Additional details grid -->
           <div class="search-form-grid search-form-grid-2">
             <div class="form-group">
               <label for="search-author" class="form-label">ชื่อผู้เขียน/ผู้สื่อข่าว:</label>
-              <input type="text" id="search-author" name="author" class="form-control" placeholder="กรอกชื่อช่างภาพหรือผู้เขียนบทความ">
+              <input type="text" id="search-author" name="author" class="form-control"
+                placeholder="กรอกชื่อช่างภาพหรือผู้เขียนบทความ">
             </div>
 
             <!-- Content type checkboxes (Wrapped in semantic fieldset/legend - WCAG 1.3.1) -->
             <fieldset style="border:1px solid var(--border-color); border-radius:6px; padding:10px 15px;">
-              <legend style="padding:0 5px; font-weight:600; font-size:0.9rem; color:var(--text-primary);">ประเภทเนื้อหา:</legend>
+              <legend style="padding:0 5px; font-weight:600; font-size:0.9rem; color:var(--text-primary);">
+                ประเภทเนื้อหา:</legend>
               <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:5px;">
                 <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                  <input type="checkbox" name="type" value="article" checked style="width:24px; height:24px;"> บทความข่าว
+                  <input type="checkbox" name="type" value="article" checked style="width:24px; height:24px;">
+                  บทความข่าว
                 </label>
                 <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
                   <input type="checkbox" name="type" value="video" checked style="width:24px; height:24px;"> วิดีโอข่าว
@@ -144,7 +160,8 @@
 
         <div style="margin-top: 1.5rem; display:flex; gap:12px;">
           <button type="submit" class="btn-primary btn-accessible">🔍 เริ่มต้นค้นหาข้อมูล</button>
-          <button type="reset" id="btn-reset-form" class="btn-accessible" style="border:1px solid var(--border-color); background:var(--bg-secondary);">ล้างข้อมูลฟอร์ม</button>
+          <button type="reset" id="btn-reset-form" class="btn-accessible"
+            style="border:1px solid var(--border-color); background:var(--bg-secondary);">ล้างข้อมูลฟอร์ม</button>
         </div>
       </form>
     </section>
@@ -160,17 +177,19 @@
 
     <!-- Typo correction block (Did you mean - WCAG 3.3.3) -->
     <div id="typo-suggestion-container" class="did-you-mean" style="display:none;" aria-live="polite">
-      คุณหมายถึง: 
-      <button type="button" id="typo-link" class="btn-accessible" style="border:none; text-decoration:underline; font-weight:bold; color:var(--brand-color); background:none; padding:0; display:inline; min-height:auto; min-width:auto;">
+      คุณหมายถึง:
+      <button type="button" id="typo-link" class="btn-accessible"
+        style="border:none; text-decoration:underline; font-weight:bold; color:var(--brand-color); background:none; padding:0; display:inline; min-height:auto; min-width:auto;">
         รถไฟฟ้า
-      </button> 
+      </button>
       ใช่หรือไม่?
     </div>
 
     <!-- Search Results Header Summary -->
     <div class="search-results-summary">
-      <h2 style="font-size: 1.3rem; margin:0;" id="results-count-title">กรุณากรอกคำค้นหากลาง เพื่อแสดงผลการสืบค้นย้อนหลัง</h2>
-      
+      <h2 style="font-size: 1.3rem; margin:0;" id="results-count-title">กรุณากรอกคำค้นหากลาง
+        เพื่อแสดงผลการสืบค้นย้อนหลัง</h2>
+
       <!-- Sorting dropdown (WCAG 3.2.2 On input) -->
       <div id="sort-controls" style="display: none; align-items: center; gap: 8px;">
         <label for="search-sort" style="font-weight:600;">เรียงตามลำดับ:</label>
@@ -203,7 +222,9 @@
           <li><a href="index.html" class="footer-link">หน้าแรก</a></li>
           <li><a href="search.html" class="footer-link">ค้นหาข่าวย้อนหลัง</a></li>
           <li><a href="#" class="footer-link" onclick="alert('หน้าตัวอย่างแผนผังเว็บไซต์')">แผนผังเว็บไซต์</a></li>
-          <li><a href="#" class="footer-link" onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย (Accessibility)</a></li>
+          <li><a href="#" class="footer-link"
+              onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย
+              (Accessibility)</a></li>
         </ul>
       </div>
     </div>
@@ -280,7 +301,7 @@
     const historyChips = document.getElementById('search-history-chips');
     const typoContainer = document.getElementById('typo-suggestion-container');
     const typoLink = document.getElementById('typo-link');
-    
+
     const resultsTitle = document.getElementById('results-count-title');
     const resultsContainer = document.getElementById('search-results-container');
     const sortControls = document.getElementById('sort-controls');
@@ -289,7 +310,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       // Load history
       loadHistory();
-      
+
       // Check query param from header search
       const urlParams = new URLSearchParams(window.location.search);
       const headerQuery = urlParams.get('q');
@@ -310,7 +331,7 @@
 
     function saveHistory(query) {
       if (!query.trim()) return;
-      
+
       // Clean existing
       searchHistory = searchHistory.filter(q => q.toLowerCase() !== query.toLowerCase());
       // Add first
@@ -319,7 +340,7 @@
       if (searchHistory.length > 5) {
         searchHistory.pop();
       }
-      
+
       localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
       renderHistory();
     }
@@ -392,7 +413,7 @@
       const dateStart = dateStartInput.value;
       const dateEnd = dateEndInput.value;
       const author = authorInput.value.trim().toLowerCase();
-      
+
       const typeCheckboxes = document.querySelectorAll('input[name="type"]:checked');
       const selectedTypes = Array.from(typeCheckboxes).map(cb => cb.value);
 
@@ -469,11 +490,11 @@
     // Render results
     function renderResults(timeTaken = "0.002") {
       resultsContainer.innerHTML = '';
-      
+
       if (currentResults.length === 0) {
         resultsTitle.textContent = `ไม่พบผลลัพธ์ที่ตรงสำหรับคำค้นหา "${lastQuery}"`;
         sortControls.style.display = 'none';
-        
+
         // screen-reader announce
         liveStatus.textContent = `ค้นหาเสร็จสิ้น ไม่พบผลลัพธ์ข่าวสาร`;
         return;
@@ -518,7 +539,7 @@
       if (!keyword) return text;
       const escapedKeyword = keyword.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'); // Escape regex
       const regex = new RegExp(`(${escapedKeyword})`, 'gi');
-      
+
       // Wrapped in <mark> and <strong> for contrast and weight differentiation
       return text.replace(regex, '<mark><strong>$1</strong></mark>');
     }
@@ -534,4 +555,5 @@
     });
   </script>
 </body>
+
 </html>

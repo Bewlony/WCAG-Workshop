@@ -93,7 +93,7 @@
               <!-- Video Graphics (Visual Feedback) -->
               <div id="play-symbol" aria-hidden="true" style="font-size: 4rem; color: rgba(255,255,255,0.7); pointer-events:none;">▶️</div>
               <div id="playback-timer" style="position:absolute; top:15px; left:15px; color:#fff; font-size: 0.9rem; font-family:monospace; background:rgba(0,0,0,0.5); padding:2px 8px; border-radius:4px;">0:00 / 0:15</div>
-              <div id="current-title-overlay" style="position:absolute; top:15px; right:15px; color:#fff; font-size: 0.85rem; background:var(--brand-color); padding:2px 8px; border-radius:4px;">ข่าวด่วน 24</div>
+              <div id="current-title-overlay" class="video-title-badge" style="position:absolute; top:15px; right:15px; font-size: 0.85rem; background:var(--brand-color); padding:2px 8px; border-radius:4px;">ข่าวด่วน 24</div>
             </div>
 
             <!-- Custom Video Controls Overlay (WCAG 2.1.1 Keyboard Navigable) -->
@@ -101,7 +101,7 @@
               <button type="button" id="play-pause-btn" class="video-control-btn btn-accessible" aria-label="เล่นวิดีโอ">▶️</button>
               
               <!-- Progress bar (simulating track slider) -->
-              <div id="progress-bar-container" class="video-progress-bar" role="slider" aria-label="ตำแหน่งการเล่นวิดีโอ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div id="progress-bar-container" class="video-progress-bar" role="slider" aria-label="ตำแหน่งการเล่นวิดีโอ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 / 0:15" tabindex="0">
                 <div id="progress-bar-fill" class="video-progress-fill"></div>
               </div>
               
@@ -169,8 +169,8 @@
         <ul class="footer-links" aria-label="ลิงก์ข้อมูลและนโยบายของเว็บไซต์">
           <li><a href="index.html" class="footer-link">หน้าแรก</a></li>
           <li><a href="search.html" class="footer-link">ค้นหาข่า้อนหลัง</a></li>
-          <li><a href="#" class="footer-link" onclick="alert('หน้าตัวอย่างแผนผังเว็บไซต์')">แผนผังเว็บไซต์</a></li>
-          <li><a href="#" class="footer-link" onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย (Accessibility)</a></li>
+          <li><button type="button" class="footer-link" onclick="alert('หน้าตัวอย่างแผนผังเว็บไซต์')">แผนผังเว็บไซต์</button></li>
+          <li><button type="button" class="footer-link" onclick="alert('หน้าความเข้าถึงได้ง่ายสำหรับทุกคน (Accessibility Policy) ประกอบด้วยการรองรับคีย์บอร์ดและโหมดคอนทราสต์สูง')">นโยบายการเข้าถึงง่าย (Accessibility)</button></li>
         </ul>
       </div>
     </div>
@@ -480,11 +480,13 @@
       const percentage = (playbackSeconds / clipDuration) * 100;
       progressBarFill.style.width = `${percentage}%`;
       progressBarContainer.setAttribute('aria-valuenow', Math.round(percentage));
-      
+
       // Update Timer Text
       const minutes = Math.floor(playbackSeconds / 60);
       const seconds = playbackSeconds % 60;
-      playbackTimerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')} / 0:15`;
+      const timeLabel = `${minutes}:${seconds.toString().padStart(2, '0')} / 0:15`;
+      playbackTimerDisplay.textContent = timeLabel;
+      progressBarContainer.setAttribute('aria-valuetext', timeLabel);
     }
 
     // Event Bindings
